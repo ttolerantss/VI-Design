@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>GTA VI UI kit: gallery</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  html,body{margin:0;background:#0b0b0f;color:#ddd;font:14px/1.45 system-ui,sans-serif}
+  /* the demo stage is a 1920x1080 page (--u = .5px) scaled to the window */
+  #wrap{width:100vw;overflow:hidden}
+  #stage{position:relative;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+    background:url(../assets/textures/loading-screens/loading_screen_00/loading_screen_00_i9.png) center/cover}
+  #stage .gta-pause-backdrop{z-index:0}
+  .panel{position:absolute}
+  #settings{left:calc(1152*var(--u));top:var(--size-safe-y);width:calc(1906*var(--u));display:none}
+  #settings.is-open{display:block}
+  #settings .gta-scroll{height:calc(1060*var(--u));margin-top:calc(64*var(--u))}
+  #settings .gta-list{width:calc(1874*var(--u))}
+  #info{left:calc(3200*var(--u));top:calc(292*var(--u));width:calc(560*var(--u));display:none}
+  #settings.is-open ~ #info{display:block}
+  #hud-help{left:calc(160*var(--u));top:calc(619*var(--u))}
+  #hud-toast{right:var(--size-hud-safe-x);top:calc(536*var(--u))}
+  #spin{right:calc(256*var(--u));bottom:calc(300*var(--u))}
+  #phone{right:calc(200*var(--u));top:calc(300*var(--u));transform-origin:50% 100%;display:none}
+  #phone.show{display:block}
+  #ctl{max-width:1100px;margin:14px auto;padding:0 16px}
+  #ctl button{font:13px system-ui;padding:5px 10px;margin:2px;background:#222;color:#ddd;border:1px solid #555;border-radius:4px;cursor:pointer}
+  #ctl code,#ctl kbd{background:#222;padding:0 4px;border-radius:3px}
+  #log{font:12px ui-monospace,monospace;color:#9c9;white-space:pre;height:4.5em;overflow:hidden}
+  .sw{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .sw div{width:120px;font:11px ui-monospace,monospace}
+  .sw div b{display:block;height:28px;border:1px solid #333}
+</style></head>
+<body>
+<div id="wrap"><div id="stage" class="gta">
+  <div class="gta-pause-backdrop is-entering"></div>
+
+  <!-- pause blade (root list) -->
+  <div id="blade" class="gta-blade is-entering">
+    <div class="gta-blade__logo" style="background-image:url(../assets/textures/pause-menu/pausemenu_textures/index_options_main.png)"></div>
+    <div class="gta-blade__list">
+      <div id="root" class="gta-list" data-wrap>
+        <div class="gta-row"><span class="gta-row__icon" style="background-image:url(../assets/textures/pause-menu/pausemenu_textures/index_map.png)"></span><span class="gta-row__icon gta-row__icon--focus" style="background-image:url(../assets/textures/pause-menu/pausemenu_textures/index_map_focus.png)"></span><span class="gta-row__label">Map</span></div>
+        <div class="gta-row"><span class="gta-row__icon" style="background-image:url(../assets/textures/pause-menu/pausemenu_textures/index_game.png)"></span><span class="gta-row__icon gta-row__icon--focus" style="background-image:url(../assets/textures/pause-menu/pausemenu_textures/index_game_focus.png)"></span><span class="gta-row__label">Game</span></div>
+        <div class="gta-row is-disabled"><span class="gta-row__icon" style="background-image:url(../assets/textures/pause-menu/pausemenu_textures/index_offers.png)"></span><span class="gta-row__icon gta-row__icon--focus" style="background-image:url(../assets/textures/pause-menu/pausemenu_textures/index_offers_focus.png)"></span><span class="gta-row__label">Store (disabled)</span></div>
+        <div class="gta-row"><span class="gta-row__icon" style="background-image:url(../assets/textures/pause-menu/pausemenu_textures/index_help.png)"></span><span class="gta-row__icon gta-row__icon--focus" style="background-image:url(../assets/textures/pause-menu/pausemenu_textures/index_help_focus.png)"></span><span class="gta-row__label">Help</span></div>
+        <div class="gta-row"><span class="gta-row__icon" style="background-image:url(../assets/textures/pause-menu/pausemenu_textures/index_photomode.png)"></span><span class="gta-row__icon gta-row__icon--focus" style="background-image:url(../assets/textures/pause-menu/pausemenu_textures/index_photomode_focus.png)"></span><span class="gta-row__label">Photo Mode</span></div>
+        <div class="gta-row"><span class="gta-row__icon" style="background-image:url(../assets/textures/pause-menu/pausemenu_textures/index_settings.png)"></span><span class="gta-row__icon gta-row__icon--focus" style="background-image:url(../assets/textures/pause-menu/pausemenu_textures/index_settings_focus.png)"></span><span class="gta-row__label">Settings</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- settings page: header, tab bar, rows with every control, scrollbar -->
+  <div id="settings" class="panel">
+    <div class="gta-subheader">SETTINGS</div>
+    <div id="tabs" class="gta-tabs" style="margin-top:calc(24*var(--u))">
+      <span class="gta-tabs__glyph gta-tabs__glyph--lb"></span>
+      <span class="gta-tab">Game</span><span class="gta-tab is-active">Display</span><span class="gta-tab">Graphics</span>
+      <span class="gta-tab">Audio</span><span class="gta-tab">Controls</span><span class="gta-tab">Accessibility</span>
+      <span class="gta-tabs__glyph gta-tabs__glyph--rb"></span>
+    </div>
+    <div class="gta-scroll">
+      <div id="list" class="gta-list">
+        <div class="gta-row gta-row--settings" data-unfocusable><span class="gta-row__label gta-subheader">DISPLAY</span></div>
+        <div class="gta-row gta-row--settings gta-row--divided" data-control="slider" data-value=".5" style="--value:.5"><span class="gta-row__label">Brightness</span>
+          <span class="gta-slider"><span class="gta-slider__track"><span class="gta-slider__fill"></span></span><span class="gta-slider__value">50</span></span></div>
+        <div class="gta-row gta-row--settings gta-row--divided" data-control="toggle"><span class="gta-row__label">Subtitles</span><span class="gta-toggle is-on"></span></div>
+        <div class="gta-row gta-row--settings gta-row--divided" data-control="stepper" data-options='["Small","Medium","Large"]' data-i="0"><span class="gta-row__label">Text Size</span>
+          <span class="gta-stepper"><span class="gta-stepper__value">Small</span><span class="gta-stepper__count"><span class="gta-stepper__x">1</span><i>/</i><span>3</span></span>
+          <span class="gta-stepper__arrow gta-stepper__arrow--left"></span><span class="gta-stepper__arrow"></span></span></div>
+        <div class="gta-row gta-row--settings gta-row--divided" data-control="toggle"><span class="gta-row__label">Minimap</span><span class="gta-toggle"></span></div>
+        <div class="gta-row gta-row--settings gta-row--divided" data-control="slider" data-value="1" style="--value:1"><span class="gta-row__label">HUD Opacity</span>
+          <span class="gta-slider"><span class="gta-slider__track"><span class="gta-slider__fill"></span></span><span class="gta-slider__value">100</span></span></div>
+        <div class="gta-row gta-row--settings gta-row--divided is-disabled" data-control="toggle"><span class="gta-row__label">HDR (disabled)</span><span class="gta-toggle"></span></div>
+        <div class="gta-row gta-row--settings gta-row--divided" data-control="slider" data-value=".7" style="--value:.7"><span class="gta-row__label">Safe Zone</span>
+          <span class="gta-slider"><span class="gta-slider__track"><span class="gta-slider__fill"></span></span><span class="gta-slider__value">70</span></span></div>
+        <div class="gta-row gta-row--settings gta-row--divided" data-control="toggle"><span class="gta-row__label">Camera Shake</span><span class="gta-toggle is-on"></span></div>
+        <div class="gta-row gta-row--settings gta-row--divided" data-control="stepper" data-options='["Off","Low","High"]' data-i="2"><span class="gta-row__label">Motion Blur</span>
+          <span class="gta-stepper"><span class="gta-stepper__value">High</span><span class="gta-stepper__count"><span class="gta-stepper__x">3</span><i>/</i><span>3</span></span>
+          <span class="gta-stepper__arrow gta-stepper__arrow--left"></span><span class="gta-stepper__arrow"></span></span></div>
+        <div class="gta-row gta-row--settings gta-row--divided" data-control="checkbox"><span class="gta-row__label">Show Reticle</span><span class="gta-checkbox is-checked"></span></div>
+        <div class="gta-row gta-row--settings gta-row--divided"><span class="gta-row__label">Restore Defaults</span></div>
+      </div>
+      <div class="gta-scrollbar"><div class="gta-scrollbar__nub"></div></div>
+    </div>
+  </div>
+  <div id="info" class="panel gta-info">
+    <div class="gta-info__title" id="info-title">Brightness</div>
+    <div class="gta-info__divider"></div>
+    <div class="gta-info__body gta-text">Adjust the brightness of the game image.</div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud-help" class="panel gta-help gta-blur" style="display:none">Press <span class="gta-glyph gta-glyph--y"></span> to talk to the bartender.</div>
+  <div id="hud-toast" class="panel gta-toast" style="display:none">
+    <div class="gta-toast__plate gta-blur"><div class="gta-toast__title">NEW MESSAGE</div><div class="gta-toast__body">Lucia: Where are you?</div></div>
+    <div class="gta-toast__icon gta-blur"><img src="../assets/textures/tiled/APP_ICON_MESSAGE.png" alt=""></div>
+  </div>
+  <div id="spin" class="panel gta-spinner" style="display:none"><span class="gta-spinner__img"></span>Saving</div>
+  <div id="phone" class="panel gta-phone"><div class="gta-phone__status"><span>9:41</span><span>84°</span></div></div>
+  <div id="alert" class="gta-alert" style="display:none">
+    <div class="gta-alert__dim"></div>
+    <div class="gta-alert__band"><div class="gta-alert__title">QUIT GAME</div><div class="gta-alert__divider"></div>
+      <div class="gta-alert__body gta-text">Are you sure you want to quit? Any unsaved progress will be lost.</div></div>
+  </div>
+
+  <div class="gta-prompts" id="prompts">
+    <span class="gta-prompt">Select<span class="gta-glyph gta-glyph--a"></span></span>
+    <span class="gta-prompt">Back<span class="gta-glyph gta-glyph--b"></span></span>
+  </div>
+</div></div>
+
+<div id="ctl">
+  <p><b>Controls:</b> <kbd>↑</kbd><kbd>↓</kbd> navigate (hold to see the 350/150 ms repeat), <kbd>←</kbd><kbd>→</kbd> change sliders/toggles/steppers
+    (sliders repeat 150/75 ms), <kbd>Enter</kbd> accept, <kbd>Esc</kbd> back, <kbd>Q</kbd>/<kbd>E</kbd> = LB/RB tabs. A gamepad works too
+    (d-pad / left stick ≥ 0.5, A, B, LB, RB). Mouse hover focuses, click accepts, wheel steps. Sounds are the game's
+    <code>PAUSE_MENU_SOUNDSET</code> (click once anywhere first if the browser blocks audio).</p>
+  <div>
+    <button onclick="replay()">Replay pause enter</button>
+    <button onclick="toast()">Toast</button>
+    <button onclick="help()">Help box</button>
+    <button onclick="alertBox()">Alert dialog</button>
+    <button onclick="spin()">Busy spinner</button>
+    <button onclick="phone()">Phone raise / lower</button>
+    <button onclick="GtaUI.config.volume = GtaUI.config.volume ? 0 : .8">Sound on/off</button>
+  </div>
+  <div id="log"></div>
+  <h3>Core palette ([C], main_colortable column 0)</h3>
+  <div class="sw" id="sw"></div>
+  <p>Docs: <a href="README.md">kit/README.md</a> · values and labels: <code>tokens.css</code>, <code>../interaction-logic.md</code>, <code>../effects.md</code>.
+    Fonts, textures and sounds are Rockstar IP for private reference only (<a href="NOTICE.md">NOTICE</a>).</p>
+</div>
+
+<script src="ui-list.js"></script>
+<script>
+function fit(){var s=innerWidth/1920,f=document.getElementById('stage');f.style.transform='scale('+s+')';document.getElementById('wrap').style.height=(1080*s)+'px'}
+addEventListener('resize',fit);fit();
+var logEl=document.getElementById('log'),lines=[];
+function log(t){lines.push((performance.now()/1000).toFixed(3)+'s  '+t);lines=lines.slice(-4);logEl.textContent=lines.join('\n')}
+var tabs=GtaUI.Tabs(document.getElementById('tabs'),{onChange:function(i,t){log('tab '+t.textContent);settings.enter('down')}});
+var settings=GtaUI.List(document.getElementById('list'),{wrap:false,tabs:tabs,
+  onFocus:function(i,r){document.getElementById('info-title').textContent=r.querySelector('.gta-row__label').textContent;log('focus '+i)},
+  onChange:function(i,v){log('change '+i+' = '+v)},
+  onBack:function(){document.getElementById('settings').classList.remove('is-open');settings.deactivate();root.activate();log('back')}});
+var root=GtaUI.List(document.getElementById('root'),{wrap:true,rememberFocus:true,
+  onFocus:function(i){log('root focus '+i)},
+  onAccept:function(i,r){log('accept '+r.textContent.trim());
+    if(r.textContent.trim()==='Settings'){root.deactivate();document.getElementById('settings').classList.add('is-open');settings.activate();settings.enter('down')}},
+  onBack:function(){replay()}}).activate();
+function replay(){var b=document.getElementById('blade');b.classList.remove('is-entering');void b.offsetWidth;b.classList.add('is-entering');root.enter('x',.15)}
+replay();
+function show(id,cls,ms){var e=document.getElementById(id);e.style.display='';e.classList.remove('is-entering','is-leaving');void e.offsetWidth;e.classList.add('is-entering');
+  if(ms)setTimeout(function(){e.classList.remove('is-entering');e.classList.add('is-leaving');setTimeout(function(){e.style.display='none'},250)},ms)}
+function toast(){show('hud-toast','',4000);GtaUI.play('accept')}
+function help(){show('hud-help','',5000)}
+function spin(){var e=document.getElementById('spin');e.style.display=e.style.display?'':'none'}
+function phone(){var p=document.getElementById('phone');if(!p.classList.contains('show')){p.classList.add('show');p.classList.remove('is-lowering');void p.offsetWidth;p.classList.add('is-raising')}
+  else{p.classList.remove('is-raising');void p.offsetWidth;p.classList.add('is-lowering');setTimeout(function(){p.classList.remove('show','is-lowering')},500)}}
+var prev=null;
+function alertBox(){var a=document.getElementById('alert');
+  if(a.style.display==='none'){a.style.display='';prev=GtaUI.input.target;GtaUI.input.target={handle:function(k){if(k==='accept'||k==='back'){GtaUI.play(k);a.style.display='none';GtaUI.input.target=prev}}}}}
+var cols=[['COLOR_BACKGROUND_DARK','#20202C'],['COLOR_BLACK / XDARK','#111111'],['TEXT_XHIGH','#F9F9F9'],['TEXT_HIGH','#E6E6E6'],['TEXT_MEDIUM','#C4C4C4'],['TEXT_LOW','#ABABAB'],['THEME_ACCENT_PRIMARY','#FD8AB4'],['VALUE_POSITIVE','#7ADD95'],['STICKER_PRIMARY','#D8303A']];
+document.getElementById('sw').innerHTML=cols.map(function(c){return '<div><b style="background:'+c[1]+'"></b>'+c[0]+'<br>'+c[1]+'</div>'}).join('');
+</script>
+</body></html>

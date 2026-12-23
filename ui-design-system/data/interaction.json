@@ -1,0 +1,59 @@
+{
+  "_meta": {"build": "Xbox Series 1.0.2.1", "pass": 4, "doc": "../interaction-logic.md", "labels": "C = confirmed (value read from data/code), I = inferred (confidence given), U = unknown"},
+  "repeat": {
+    "initial_delay_ms": {"v": 350, "label": "C", "src": "data.rpf:data/control/common/#2_a568ae90_3557263f88ce0394 processor 0x63e25320 step2 Duration=350 (FRONTEND_NAV_*, GAME_MENU_*, GAME_MENU_STICK_*, HUD_QUICK_SELECT_STICK_*, MAP_MENU_*, RADIAL_MENU_SLOT_NAV_*)", "note": "Step 3 also waits 150 ms before its first ACTIVATE, so the first repeat lands at 350+150 = 500 ms after the press (I, high). Implementing 350 ms + 150 ms per repeat is identical."},
+    "first_repeat_at_ms": {"v": 500, "label": "I", "confidence": "high", "src": "step2 350 WAIT, then step3 150 WAIT|ACTIVATE|REPEAT_STEP"},
+    "rate_ms": {"v": 150, "label": "C", "src": "processor 0x63e25320 step3 Duration=150, flags WAIT + ACTIVATE|REPEAT_STEP"},
+    "accel": {"v": [], "label": "C", "src": "processor 0x63e25320 has no RepeatTimeCurve (curve 0, u36 0): menu lists do NOT accelerate"},
+    "variants": {
+      "shop_menu_lr": {"v": {"initial_delay_ms": 200, "ramp": {"from_ms": 200, "to_ms": 80, "over_ms": 3000, "curve": "TYPE_EXPONENTIAL_IN (13)"}, "then_ms": 80}, "label": "C", "src": "processor 0x54bd588a: INPUT_SHOP_MENU_LEFT/RIGHT, SHOP_MENU_STICK_LEFT/RIGHT"},
+      "slider": {"v": {"initial_delay_ms": 150, "rate_ms": 75}, "label": "C", "src": "processor 0xdf2290a9: INPUT_GAME_MENU_INCREASE/DECREASE_SLIDER"},
+      "fast_ramp_unmapped": {"v": {"initial_delay_ms": 350, "ramp": {"from_ms": 300, "to_ms": 75, "over_ms": 3000, "curve": "TYPE_EXPONENTIAL_IN (13)"}, "then_ms": 75}, "label": "C", "src": "processor 0x996b3358; no ActionMappingDescription references it in this file (users U)"},
+      "nav_alt": {"v": {"first_step_ms": 20, "initial_delay_ms": 150, "rate_ms": 150}, "label": "C", "src": "processor 0x9bf69f5c; users U"},
+      "tabs_lb_rb": {"v": "no repeat", "label": "C", "src": "GAME_MENU_TAB_LEFT/RIGHT, FRONTEND_LB/RB, LT/RT use processor 0x96d04da8 (basic, no Steps)"}
+    }
+  },
+  "stick": {
+    "nav_threshold": {"v": 0.5, "label": "C", "src": "sub_142252730 (uiInputContext Navigate/NavigateAll actions): an axis counts as a press when |value| >= 0.5 (JustPressed sub_1452d2920 / JustReleased sub_140763780)"},
+    "deadzone": {"v": 0.2, "label": "C", "src": "sub_142a2b660 (AnalogMove -> step): |v| <= 0.2 -> 0"},
+    "analog_tiers": {"v": [{"abs_gt": 0.2, "step": 2}, {"abs_gt": 0.5, "step": 4}], "label": "C", "src": "sub_142a2b660: 0.2<|v|<=0.5 -> +-2, |v|>0.5 -> +-4 (sign of v). Used for rage__fwuiInputMessageAnalogMove (cursor/free scroll), not list stepping."},
+    "radial_deadzone": {"v": null, "label": "U", "src": "per-axis in code above; no radial deadzone seen"}
+  },
+  "list": {
+    "wrap": {"v": "per navigable: NavData.Flags WRAPPING_Y (vertical lists, 54 layouts) / WRAPPING_X (14); default off", "label": "C", "src": "class_14631ad00::vf97 (0x142a3d620) passes (NavData.Flags & 4 vertical | & 2 horizontal) to sub_142a364b0; at the end it jumps to the first (sub_142a36650) or last (sub_142a366b0) focusable item"},
+    "wrap_only_on_fresh_press": {"v": false, "label": "I", "confidence": "medium", "src": "no press/repeat distinction in vf97 / sub_1423303f0; repeats are normal nav messages, so a held stick wraps and keeps going"},
+    "edge_without_wrap": {"v": "focus stays; boundary event posted (vtable 0x1461bbc60 with focusX/Y, dx, dy); message not consumed", "label": "C", "src": "sub_1423303f0 returns 0"},
+    "skip_unfocusable": {"v": true, "label": "C", "src": "sub_142a365b0 steps +-1 and skips items failing sub_14230b110 (focusable check)"},
+    "rtl_flip_x": {"v": true, "label": "I", "confidence": "medium", "src": "vf97 negates dx when f0x68 == 2 (likely flow direction RTL)"},
+    "scroll_mode": {"v": "keep-in-view with padding: when focus moves, ensure item (focus - ScrollBoundryBegin) or (focus + ScrollBoundryEnd) is fully visible, with the smallest scroll; SeamlessScrollViewer CentralizeFocusItem=true keeps focus centered", "label": "C", "src": "sub_142a3f5c0 / sub_142a3f730 (fwuiScrollViewer, vtable 0x146311fe0)"},
+    "scroll_padding_rows": {"v": 2, "label": "C", "src": "layouts: ScrollBoundryBegin 2 x25, 1 x12, 3 x4; End 2 x23, 1 x12, 3 x4. Code default 0 (ctor zeroes +896/+900)"},
+    "scroll_anim_s": {"v": 0.75, "label": "C", "src": "MomentumDurationId LONG_SMOOTH x54 = 0.75 s (motion_durations.json). Code default: MomentumDurationId SHORT_SINE (0.25 s) with MomentumType -1 = instant jump"},
+    "scroll_ease": {"v": "EASE_quadratic_EO", "label": "C", "src": "MomentumType EASE_quadratic_EO x56; evaluated by sub_140427cb0 (quadratic EO = t*(2-t)); pos = target - remaining*(1 - e)"},
+    "scroll_retarget": {"v": "a new scroll restarts the tween from the current position (start time = now)", "label": "C", "src": "vf115 (0x142a2a4e0) stores the new delta and start time g_14ab73138; sub_142a2ac20"},
+    "row_stagger_s": {"v": 0.033, "label": "C", "src": "PlayAnimationInChildren list_item_slide_down_and_fade_in stagger 0.033 s (tab_item_change_enter, track lists); DelayBetweenChildren 0.033 x7"},
+    "row_slide_px": {"v": -20, "label": "C", "src": "controls/user/animations/list_item_slide_down_and_fade_in OFFSET_Y -20 -> 0, 0.2 s, cubic-bezier(.28,0,0,1); _slide_and_fade_in uses OFFSET_X -20 -> 0, 0.1 s"},
+    "hud_quick_select_scroll_s": {"v": 0.1, "label": "C", "src": "SeamlessScrollViewer Duration HUD_QUICK_SELECT_ITEM_SCROLL x2"}
+  },
+  "tabs": {
+    "wrap": {"v": false, "label": "I", "confidence": "medium", "src": "uiScreenTabControlBehavior.Wrap @722 is not set by the ctor (class_1461ba3e0::ctor); the only layout that sets it uses false. When Wrap=1, next at last -> 0 and prev at 0 -> count-1 (sub_14232bdb0 / sub_14232be00, C)"},
+    "buttons": {"v": {"PrimaryMode=true": "INPUT_FRONTEND_LB (-1) / INPUT_FRONTEND_RB (+1) -> rage__fwuiInputMessageItemNavigatePage", "PrimaryMode=false": "INPUT_FRONTEND_LT / RT -> ItemNavigatePageSecondary"}, "label": "C", "src": "sub_14232af60 picks g_146969cb8=0x0095f643 or g_146969cd8=0x366a3efb; inputcontexts/styledata.xml. Ctor sets PrimaryMode=1"},
+    "page_size": {"v": 1, "label": "C", "src": "vf21 0x14232aa60: data > 0 -> +1 tab, < 0 -> -1 tab, 0 -> consumed, nothing happens"},
+    "repeat": {"v": false, "label": "C", "src": "processor 0x96d04da8 (no steps)"},
+    "item_cascade_s": {"v": 0.033, "label": "C", "src": "tab_item_change_enter"}
+  },
+  "focus_memory": {"v": "opt-in per navigable: NavData flag RESTORE_FOCUS_ON_NAVIGABLE_NAV (bit 0x80) restores the remembered focus when moving into a child navigable; otherwise focus goes to the candidate nearest the current position (center-to-center, squared distance)", "label": "C", "src": "sub_142330070 -> sub_14232e970(v,1,1) when (int8)Flags < 0; else sub_14232ed00 / sub_142330920. 5 layouts set it (e.g. phone homescreen_main)"},
+  "mouse": {
+    "wheel_step": {"v": null, "label": "U", "src": "not found statically; the scroll message (id g_146969c78 = 0xbabe4d6d) is routed to ScrollViewer vf116 scaled by sub_142a2a480/4b0"},
+    "free_scroll_speed": {"v": "DurationStore(ScrollSpeed) * frame_dt * dir (dir clamped to [-1,1])", "label": "C", "src": "uiScreenNavigationBehavior sub_14232d1c0; ScrollSpeed MOTION_DURATION_SLOW in 1 layout, LEGAL_SCREEN_SCROLL_SPEED 6000 for legal text (uiScreenSecondaryScrollBehavior)"}
+  },
+  "hold": {
+    "delay_ms_default": {"v": 250, "label": "C", "src": "sub_1422532f0: when assumeCollisionDelay and delayDuration==0 -> 250 ms"},
+    "hold_duration": {"v": "MEDIUM_TIMED_EVENT x15 / SHORT_TIMED_EVENT x6 (not in duration store -> U seconds)", "label": "U"}
+  },
+  "notes": [
+    "Repeat is generated by the input layer (step processors), not by the list widgets; the lists only see repeated NavigateAll messages.",
+    "There are two directional paths: d-pad/stick -> NavigateAll (int8 dx,dy, 0.5 threshold, repeat 350/150), and AnalogMove floats (0.2 deadzone, 2/4 tiers) used for cursor/free-scroll.",
+    "No acceleration on main menu lists; only shop left/right (200 -> 80 ms over 3 s, exponential-in) and one unmapped processor (300 -> 75 ms).",
+    "Reference: community mods picked similar values: phone-kit 0.35/0.07 s, FruitBasket 0.34 s delay, menyoo-dx12 bumper repeat 420 ms."
+  ]
+}

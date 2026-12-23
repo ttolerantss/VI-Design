@@ -1,0 +1,48 @@
+namespace,hash,name,name_confidence,estimated_name,params,use
+UNKNOWN,0x285428D440A82814,_0x285428D440A82814,unnamed,LAW::_GET_COP_POPULATION_SET_FOR_JURISDICTION,"int i0, Hash hash1","area police: generic set in, that agency's own set out"
+LAW,0x59419E5A4F5129FB,_GET_JURISDICTION_AT_COORDS,exe-ghidra-medium,LAW::_GET_JURISDICTION_AT_COORDS,Vector3 coords,area police: which police area a point is in (used live by Sorry Officer)
+LAW,0xDF23DD34C99FFEF8,_GET_JURISDICTION_OF_PED,exe-behaviour-medium,,Ped ped0,area police: police area of a ped
+LAW,0x9AB9EA8A6F0865EC,_GET_LAW_FACTION_OF_PED,exe-ghidra-consensus-3,,Ped ped,area police: law faction of a ped
+ENTITY,0x5DC1ECAACB63CB15,_GET_ENTITY_FACTION,exe-behaviour-medium,,Entity entity0,area police: faction of any entity
+PED,0xCC532654BF7AE433,_IS_PED_A_COP,exe-ghidra-consensus,,Ped ped,test: is this ped a cop
+LAW,0x668D3D67FF63065D,_SET_WANTED_CUSTOM_DISPATCH_RESPONSE,exe-ghidra-medium,LAW::_SET_CUSTOM_LAW_DISPATCH_RESPONSE,"Ped ped, Hash response, int faction",dispatch: force another dispatch response
+LAW,0x5B81B0768A340DF4,_CREATE_LAW_DISPATCH_RESPONSE_FOR_COORDS,listing-guess,,"Ped ped0, Vector3 coords, int i2, int i3, Hash dispatchResponseHash, int i5, BOOL b6",dispatch: start a dispatch response at a point
+UNKNOWN,0x58B086DFD377A745,_0x58B086DFD377A745,unnamed,LAW::_SET_DISPATCH_PAUSED,BOOL toggle,dispatch: pause
+LAW,0x37C62CA51CFFFBFF,_SET_INCIDENT_DISPATCH_ENABLED,exe-ghidra-consensus-3,,"int incident, BOOL toggle",dispatch: switch an incident's dispatch
+LAW,0xB59B3DEC8EFBB72B,_ENABLE_DISPATCH_LAW_2,listing-guess,LAW::_SUPPRESS_LAW_RESPONSE_FOR_PED,"Ped ped0, BOOL toggle",dispatch: switch
+PLAYER,0x7042B9CCAD69C9EC,SET_DISPATCH_COPS_FOR_PLAYER,model-verified-medium,,"int i0, BOOL b1",dispatch: police response to the player on/off
+PED,0xFDB2AC92EFD1974D,SET_CREATE_RANDOM_COPS,listing,,BOOL toggle,ambient police: random cops on/off
+UNKNOWN,0xF8D9720AB9633C40,_0xF8D9720AB9633C40,unnamed,VEHICLE::_ADD_ITEM_TO_VEHICLE,"Vehicle vehicle0, int i1","dress car: add a part, livery or recipe item"
+VEHICLE,0xBAF45734DD937C4E,_REMOVE_MOD_ITEM_FROM_VEHICLE,exe-ghidra-adjudicated,,"Vehicle vehicle, Hash modItem",dress car: remove a part
+UNKNOWN,0x2A3EF9B7C56C783A,_0x2A3EF9B7C56C783A,unnamed,VEHICLE::_IS_MOD_INSTALLED_ON_VEHICLE,"Vehicle vehicle0, int i1",dress car: is a part allowed on this car
+VEHICLE,0xA94B764BC661FD57,_GET_MOD_ITEMS_ON_VEHICLE,exe-ghidra-adjudicated,,"Vehicle vehicle, Any* outItems",dress car: list parts on the car
+UNKNOWN,0xC16C62D9131B10A7,_0xC16C62D9131B10A7,unnamed,VEHICLE::_GET_POSSIBLE_PRESETS_FOR_VEHICLE,"Vehicle vehicle0, Any* ref1",dress car: list presets for the car
+VEHICLE,0x6641A3E95C5A9BCF,_APPLY_VEHICLE_PRESET_BY_HASH,exe-ghidra-consensus-3,,"Vehicle vehicle, Hash preset_hash",dress car: apply a whole preset (fresh car only)
+VEHICLE,0xED60C59FF0F96510,SET_VEHICLE_LIVERY,model-verified-medium,,"Vehicle vehicle0, int i1","dress car: GTA V style livery index, effect on recipe liveries unknown"
+VEHICLE,0x3A33F4F946FA55EE,SET_VEHICLE_MOD_KIT,model-verified-medium,,"Vehicle vehicle, int modKit",dress car: choose mod kit
+VEHICLE,0xE964952958DEF7B3,_CREATE_VEHICLE_FROM_SETUP_ASYNC,exe-ghidra-consensus,,"Any* setup, Any owner, int typeHandle",create: vehicle from a setup
+VEHICLE,0xD726B338CE1546BF,_CREATE_VEHICLE_ASYNC,exe-ghidra-consensus-3,,"Any* setup, Any owner, int typeHandle","create: vehicle, async"
+PED,0x2871A7B6560A108E,_CREATE_PED_POPULATION_SET,exe-ghidra-consensus-3,,"Hash populationSet, Vector3 coords, float heading, BOOL p3, BOOL p4, BOOL p5, Any models, BOOL p7, float rotation, Any cancelToken, int typeHandle",create: ped from a population set
+PED,0xC3A8018F37C83A00,_CREATE_PED_OUTFIT,exe-ghidra-consensus,,"Any model, Vector3 coords, float heading, BOOL p3, BOOL p4, BOOL p5, Vector3 rotation, BOOL p7, Any outfit, Any cancelToken, int typeHandle",create: ped with an outfit
+VEHICLE,0x7991D342A806DA20,SET_VEHICLE_MODEL_IS_SUPPRESSED,model-verified,,"Hash model, BOOL suppressed",numbers: suppress a vehicle model
+VEHICLE,0x03D84ECC9F9C8B14,SET_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME,listing,,float multiplier,"numbers: moving traffic multiplier, each frame"
+VEHICLE,0x6F1E15F3E06E2BBB,SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME,listing,,float multiplier,"numbers: random vehicle multiplier, each frame"
+VEHICLE,0xC729E2B501205689,SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME,listing,,float multiplier,"numbers: parked car multiplier, each frame"
+VEHICLE,0x48E24B3273B0167D,_SET_VEHICLE_DENSITY_MULTIPLIER_ON_ROADS_THIS_FRAME,exe-ghidra-consensus,,float multiplier,numbers: on-road traffic
+VEHICLE,0x5500241FDEFFE663,_SET_VEHICLE_DENSITY_MULTIPLIER_CAP,exe-behaviour-medium,,float f0,numbers: density cap
+VEHICLE,0xE0650B81A99AC517,_SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_CAP,exe-behaviour-medium,,float f0,numbers: density cap
+VEHICLE,0x9A7EE6A1D6661AD0,SET_VEHICLE_POPULATION_BUDGET,model-verified-medium,,int i0,numbers: vehicle population budget 0 to 2
+PED,0x20E10293D13ADD21,SET_PED_DENSITY_MULTIPLIER_THIS_FRAME,model-verified,,float multiplier,"numbers: ped multiplier, each frame"
+PED,0x5E3FC76785AA9EBC,SET_SCENARIO_PED_DENSITY_MULTIPLIER_THIS_FRAME,listing,,float multiplier,"numbers: scenario ped multiplier, each frame"
+PED,0x1DF591DA54F2AAC0,_SET_AMBIENT_PED_DENSITY_MULTIPLIER_THIS_FRAME,listing-guess,,float multiplier,"numbers: walking ped multiplier, each frame"
+VEHICLE,0x775FD3DBC2A69191,SET_ALL_VEHICLE_GENERATORS_ACTIVE,listing,,,placed cars: all generators on/off
+VEHICLE,0x62AF3F33444ECB04,SET_ALL_VEHICLE_GENERATORS_ACTIVE_IN_AREA,listing,,"Vector3 vec0, Vector3 vec1, BOOL toggle, BOOL p7",placed cars: generators in a box on/off
+VEHICLE,0x72BB4D8B509D51E6,_SET_ALL_VEHICLE_GENERATORS_ACTIVE_IN_VOLUME,exe-behaviour-medium,,"int i0, BOOL b1, BOOL b2, BOOL b3",placed cars: generators in a volume on/off
+POPULATION,0x1ADD715E436F420B,ENABLE_AMBIENT_ROAD_POPULATION,listing,,,traffic: road population on
+POPULATION,0x577DA37A39233D5C,DISABLE_AMBIENT_ROAD_POPULATION,listing,,"BOOL b0, BOOL unk",traffic: road population off
+POPULATION,0x041DB127F268CA75,ADD_AMBIENT_SPAWN_RESTRICTION,model-verified-medium,,"int i0, Hash hash1, int i2, int i3, int i4, int i5, int i6",traffic/peds: ambient spawn restriction
+POPULATION,0xBEF170AE2373F20A,_ENABLE_AMBIENT_POPULATION_TYPE,exe-ghidra-medium,POPULATION::_ENABLE_AMBIENT_POPULATION_TYPE,"BOOL toggle, int type",traffic/peds: population type on/off
+POPULATION,0x2F1B8A9B5E1CE8E1,GET_NUM_MODELS_IN_POPULATION_SET,listing,,Hash popSetHash,sets: number of models in a set
+POPULATION,0xCC48EC61C1505E3A,GET_PED_MODEL_NAME_IN_POPULATION_SET,listing,,"Hash popSetHash, int index",sets: ped model at an index
+UNKNOWN,0x57CE93EFA49B9295,_0x57CE93EFA49B9295,unnamed,POPULATION::_GET_RANDOM_MODEL_FROM_POPULATION_SET,"Hash hash0, int i1",sets: random model from a set
+ENTITY,0x492847A4521D779D,GET_ENTITY_POPULATION_TYPE,listing,,Entity entity,test: population type of an entity (6 = ambient street)

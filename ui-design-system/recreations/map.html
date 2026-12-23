@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pause map (frame, tabs, legend)</title>
+<style>
+@font-face{font-family:'gta_art_deco_condensed_bold';src:url(../assets/fonts/gta_art_deco_condensed_bold.ttf)}
+@font-face{font-family:'gta_art_deco_regular';src:url(../assets/fonts/gta_art_deco_regular.ttf)}
+@font-face{font-family:'machine_pro';src:url(../assets/fonts/machine_pro.ttf)}
+html,body{margin:0;background:#0b0b0f;color:#ddd;font:14px/1.45 system-ui,sans-serif}
+#wrap{width:100vw;overflow:hidden}
+#frame{position:relative;width:3840px;height:2160px;transform-origin:0 0;overflow:hidden;background:#1a1a22}
+.e{position:absolute;box-sizing:border-box}
+#notes{max-width:1100px;margin:16px auto;padding:0 16px}
+#notes h1{font-size:20px} #notes code{background:#222;padding:0 3px}
+table{border-collapse:collapse} td,th{border:1px solid #333;padding:3px 6px;vertical-align:top}
+.C{color:#7fd07f}.I{color:#e8c46a}
+</style></head><body>
+<div id="wrap"><div id="frame"><div class="e" title="UIScreen SCRN_Main | style -" style="left:0px;top:0px;width:3840px;height:2160px"></div>
+<div class="e" title="rage__fwuiTabControl COR_TabControl | style -" style="left:0px;top:0px;width:3840px;height:2160px"></div>
+<div class="e" title="rage__fwuiPanel PAN_SceneHost | style -" style="left:0px;top:0px;width:3840px;height:2160px"></div>
+<div class="e" title="rage__fwuiSubScreen SUB_Map | style -" style="left:0px;top:0px;width:3840px;height:2160px"></div>
+<div class="e" title="UIMapViewNavigable PauseMap | style -" style="left:0px;top:0px;width:3840px;height:2160px"></div>
+<div class="e" title="UIRectangle RECT_Background | style DUSTY_NEON_RIGHT_TOP_GRADIENT" style="left:0px;top:0px;width:3840px;height:2160px;background:linear-gradient(225deg, rgba(145,81,135,1.000) 0.0%, rgba(95,60,103,1.000) 50.0%, rgba(80,51,89,1.000) 75.0%, rgba(67,43,79,1.000) 100.0%)"></div>
+<div class="e" title="UIImage IMGPauseBackground | style -" style="left:0px;top:0px;width:3840px;height:2160px"></div>
+<div class="e" title="uiSafezone SFZ_Map_Main | style -" style="left:0px;top:0px;width:3840px;height:2160px"></div>
+<div class="e" title="rage__fwuiViewbox VB_TopLeft | style -" style="left:0px;top:0px;width:1326px;height:2160px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Sticky_Tooltip_Card | style -" style="left:325px;top:220px;width:1001px;height:409.2px"></div>
+<div class="e" title="rage__fwuiViewbox VB_LeftSide | style -" style="left:0px;top:0px;width:2112px;height:2160px"></div>
+<div class="e" title="rage__fwuiPanel PRE_Map_Index | style -" style="left:64px;top:56px;width:1008px;height:2048px"></div>
+<div class="e" title="rage__fwuiGrid GRD_Index_Content | style -" style="left:64px;top:56px;width:1008px;height:2048px"></div>
+<div class="e" title="rage__fwuiStackPanel SP_Header | style -" style="left:64px;top:56px;width:1008px;height:126.7px"></div>
+<div class="e" title="UIText TXT_Header | style MENU_HEADER" style="left:64px;top:56px;width:1011px;height:126.7px;font-family:'gta_art_deco_condensed_bold',Arial,sans-serif;font-size:96px;color:rgba(230,230,230,1.000);letter-spacing:0.7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:126.7px;text-align:left">Legend</div>
+<div class="e" title="rage__fwuiGrid GRD_FilterToolbar_and_List | style -" style="left:38px;top:198.7px;width:1034px;height:1905.3px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Filter_and_Background | style -" style="left:38px;top:198.7px;width:148px;height:688px"></div>
+<div class="e" title="UIRectangle RECT_Filter_Background | style BLADE_PANEL_BACKGROUND_GRADIENT" style="left:38px;top:198.7px;width:148px;height:688px;background:linear-gradient(101deg, rgba(32,32,44,1.000) 0.0%, rgba(32,32,44,0.800) 100.0%);box-shadow:inset 0 0 0 3px rgba(32,32,44,1.000)"></div>
+<div class="e" title="rage__fwuiStackPanel SP_Filter_Toolbar | style -" style="left:38px;top:214.7px;width:148px;height:656px"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:38px;top:214.7px;width:148px;height:96px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:38px;top:214.7px;width:148px;height:96px"></div>
+<div class="e" title="UIRectangle RECT_Tab_Selected_Highlight | style NAVIGATION_CONTROL_ICON_BACKGROUND_ON_ENABLED" style="left:64px;top:214.7px;width:96px;height:96px;opacity:-0.020;background:linear-gradient(109deg, rgba(249,249,249,1.000) 50.0%, rgba(249,249,249,0.200) 100.0%);box-shadow:inset 0 0 0 3px rgba(249,249,249,1.000)"></div>
+<div class="e" title="UIImage IMG_Tab_Icon | style NAVIGATION_CONTROL_TEXT_ON_ENABLED" style="left:80px;top:230.7px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_map/filter_mission_main.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:38px;top:326.7px;width:148px;height:96px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:38px;top:326.7px;width:148px;height:96px"></div>
+<div class="e" title="UIRectangle RECT_Tab_Selected_Highlight | style NAVIGATION_CONTROL_ICON_BACKGROUND_OFF_ENABLED" style="left:64px;top:326.7px;width:96px;height:96px;opacity:-0.020;background:rgba(249,249,249,0.000)"></div>
+<div class="e" title="UIImage IMG_Tab_Icon | style NAVIGATION_CONTROL_TEXT_OFF_ENABLED" style="left:80px;top:342.7px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_map/filter_mission_side.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:38px;top:438.7px;width:148px;height:96px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:38px;top:438.7px;width:148px;height:96px"></div>
+<div class="e" title="UIRectangle RECT_Tab_Selected_Highlight | style NAVIGATION_CONTROL_ICON_BACKGROUND_OFF_ENABLED" style="left:64px;top:438.7px;width:96px;height:96px;opacity:-0.020;background:rgba(249,249,249,0.000)"></div>
+<div class="e" title="UIImage IMG_Tab_Icon | style NAVIGATION_CONTROL_TEXT_OFF_ENABLED" style="left:80px;top:454.7px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_map/filter_opportunities.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:38px;top:550.7px;width:148px;height:96px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:38px;top:550.7px;width:148px;height:96px"></div>
+<div class="e" title="UIRectangle RECT_Tab_Selected_Highlight | style NAVIGATION_CONTROL_ICON_BACKGROUND_OFF_ENABLED" style="left:64px;top:550.7px;width:96px;height:96px;opacity:-0.020;background:rgba(249,249,249,0.000)"></div>
+<div class="e" title="UIImage IMG_Tab_Icon | style NAVIGATION_CONTROL_TEXT_OFF_ENABLED" style="left:80px;top:566.7px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_map/filter_activities.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:38px;top:662.7px;width:148px;height:96px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:38px;top:662.7px;width:148px;height:96px"></div>
+<div class="e" title="UIRectangle RECT_Tab_Selected_Highlight | style NAVIGATION_CONTROL_ICON_BACKGROUND_OFF_ENABLED" style="left:64px;top:662.7px;width:96px;height:96px;opacity:-0.020;background:rgba(249,249,249,0.000)"></div>
+<div class="e" title="UIImage IMG_Tab_Icon | style NAVIGATION_CONTROL_TEXT_OFF_ENABLED" style="left:80px;top:678.7px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_map/filter_exploration.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:38px;top:774.7px;width:148px;height:96px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:38px;top:774.7px;width:148px;height:96px"></div>
+<div class="e" title="UIRectangle RECT_Tab_Selected_Highlight | style NAVIGATION_CONTROL_ICON_BACKGROUND_OFF_ENABLED" style="left:64px;top:774.7px;width:96px;height:96px;opacity:-0.020;background:rgba(249,249,249,0.000)"></div>
+<div class="e" title="UIImage IMG_Tab_Icon | style NAVIGATION_CONTROL_TEXT_OFF_ENABLED" style="left:80px;top:790.7px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_map/filter_customization.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiGrid GRD_List_and_ScrollBar | style -" style="left:202px;top:198.7px;width:870px;height:1280px"></div>
+<div class="e" title="rage__fwuiScrollViewer SV_List | style -" style="left:202px;top:198.7px;width:822px;height:1280px"></div>
+<div class="e" title="rage__fwuiVirtualizingStackPanel SP_ListItems | style -" style="left:202px;top:198.7px;width:822px;height:1280px"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:202px;top:198.7px;width:822px;height:128px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:202px;top:198.7px;width:822px;height:128px"></div>
+<div class="e" title="UIRectangle PRE_Background | style MENU_BACKGROUND_FOCUSED_ENABLED" style="left:202px;top:198.7px;width:822px;height:128px;background:linear-gradient(95deg, rgba(249,249,249,1.000) 50.0%, rgba(249,249,249,0.300) 100.0%);box-shadow:inset 0 0 0 3px rgba(249,249,249,0.300)"></div>
+<div class="e" title="rage__fwuiPanel PRE_Divider | style -" style="left:202px;top:323.7px;width:822px;height:3px"></div>
+<div class="e" title="UIRectangle RECT_Divider | style DIVIDER_LIGHT_GRADIENT_FADE_RIGHT" style="left:202px;top:323.7px;width:822px;height:3px;background:linear-gradient(90deg, rgba(249,249,249,0.200) 54.0%, rgba(249,249,249,0.000) 100.0%)"></div>
+<div class="e" title="rage__fwuiGrid GRD_Icons | style -" style="left:234px;top:230.7px;width:80px;height:64px"></div>
+<div class="e" title="UIImage ICO_Blip | style ICON_SCALE_TO_TEXT" style="left:234px;top:230.7px;width:64px;height:64px;background:url(../assets/textures/blips/blips/blip_ambient_house.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style MENU_TEXT_FOCUSED_ENABLED" style="left:314px;top:228.4px;width:681px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:rgba(32,32,44,1.000);letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Safehouse</div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:202px;top:326.7px;width:822px;height:128px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:202px;top:326.7px;width:822px;height:128px"></div>
+<div class="e" title="UIRectangle PRE_Background | style MENU_BACKGROUND_NEUTRAL_ENABLED" style="left:202px;top:326.7px;width:822px;height:128px;background:rgba(32,32,44,0.000)"></div>
+<div class="e" title="rage__fwuiPanel PRE_Divider | style -" style="left:202px;top:451.7px;width:822px;height:3px"></div>
+<div class="e" title="UIRectangle RECT_Divider | style DIVIDER_LIGHT_GRADIENT_FADE_RIGHT" style="left:202px;top:451.7px;width:822px;height:3px;background:linear-gradient(90deg, rgba(249,249,249,0.200) 54.0%, rgba(249,249,249,0.000) 100.0%)"></div>
+<div class="e" title="rage__fwuiGrid GRD_Icons | style -" style="left:234px;top:358.7px;width:80px;height:64px"></div>
+<div class="e" title="UIImage ICO_Blip | style ICON_SCALE_TO_TEXT" style="left:234px;top:358.7px;width:64px;height:64px;background:url(../assets/textures/blips/blips/blip_ambient_safehouse_stash.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style MENU_TEXT_NEUTRAL_ENABLED" style="left:314px;top:356.4px;width:681px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:rgba(230,230,230,1.000);letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Stash</div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:202px;top:454.7px;width:822px;height:128px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:202px;top:454.7px;width:822px;height:128px"></div>
+<div class="e" title="UIRectangle PRE_Background | style MENU_BACKGROUND_NEUTRAL_ENABLED" style="left:202px;top:454.7px;width:822px;height:128px;background:rgba(32,32,44,0.000)"></div>
+<div class="e" title="rage__fwuiPanel PRE_Divider | style -" style="left:202px;top:579.7px;width:822px;height:3px"></div>
+<div class="e" title="UIRectangle RECT_Divider | style DIVIDER_LIGHT_GRADIENT_FADE_RIGHT" style="left:202px;top:579.7px;width:822px;height:3px;background:linear-gradient(90deg, rgba(249,249,249,0.200) 54.0%, rgba(249,249,249,0.000) 100.0%)"></div>
+<div class="e" title="rage__fwuiGrid GRD_Icons | style -" style="left:234px;top:486.7px;width:80px;height:64px"></div>
+<div class="e" title="UIImage ICO_Blip | style ICON_SCALE_TO_TEXT" style="left:234px;top:486.7px;width:64px;height:64px;background:url(../assets/textures/blips/blips/blip_ambient_store_barber.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style MENU_TEXT_NEUTRAL_ENABLED" style="left:314px;top:484.4px;width:681px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:rgba(230,230,230,1.000);letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Barber</div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:202px;top:582.7px;width:822px;height:128px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:202px;top:582.7px;width:822px;height:128px"></div>
+<div class="e" title="UIRectangle PRE_Background | style MENU_BACKGROUND_NEUTRAL_ENABLED" style="left:202px;top:582.7px;width:822px;height:128px;background:rgba(32,32,44,0.000)"></div>
+<div class="e" title="rage__fwuiPanel PRE_Divider | style -" style="left:202px;top:707.7px;width:822px;height:3px"></div>
+<div class="e" title="UIRectangle RECT_Divider | style DIVIDER_LIGHT_GRADIENT_FADE_RIGHT" style="left:202px;top:707.7px;width:822px;height:3px;background:linear-gradient(90deg, rgba(249,249,249,0.200) 54.0%, rgba(249,249,249,0.000) 100.0%)"></div>
+<div class="e" title="rage__fwuiGrid GRD_Icons | style -" style="left:234px;top:614.7px;width:80px;height:64px"></div>
+<div class="e" title="UIImage ICO_Blip | style ICON_SCALE_TO_TEXT" style="left:234px;top:614.7px;width:64px;height:64px;background:url(../assets/textures/blips/blips/blip_ambient_store_clothes.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style MENU_TEXT_NEUTRAL_ENABLED" style="left:314px;top:612.4px;width:681px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:rgba(230,230,230,1.000);letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Clothing Store</div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:202px;top:710.7px;width:822px;height:128px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:202px;top:710.7px;width:822px;height:128px"></div>
+<div class="e" title="UIRectangle PRE_Background | style MENU_BACKGROUND_NEUTRAL_ENABLED" style="left:202px;top:710.7px;width:822px;height:128px;background:rgba(32,32,44,0.000)"></div>
+<div class="e" title="rage__fwuiPanel PRE_Divider | style -" style="left:202px;top:835.7px;width:822px;height:3px"></div>
+<div class="e" title="UIRectangle RECT_Divider | style DIVIDER_LIGHT_GRADIENT_FADE_RIGHT" style="left:202px;top:835.7px;width:822px;height:3px;background:linear-gradient(90deg, rgba(249,249,249,0.200) 54.0%, rgba(249,249,249,0.000) 100.0%)"></div>
+<div class="e" title="rage__fwuiGrid GRD_Icons | style -" style="left:234px;top:742.7px;width:80px;height:64px"></div>
+<div class="e" title="UIImage ICO_Blip | style ICON_SCALE_TO_TEXT" style="left:234px;top:742.7px;width:64px;height:64px;background:url(../assets/textures/blips/blips/blip_ambient_store_car_wash.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style MENU_TEXT_NEUTRAL_ENABLED" style="left:314px;top:740.4px;width:681px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:rgba(230,230,230,1.000);letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Car Wash</div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:202px;top:838.7px;width:822px;height:128px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:202px;top:838.7px;width:822px;height:128px"></div>
+<div class="e" title="UIRectangle PRE_Background | style MENU_BACKGROUND_NEUTRAL_ENABLED" style="left:202px;top:838.7px;width:822px;height:128px;background:rgba(32,32,44,0.000)"></div>
+<div class="e" title="rage__fwuiPanel PRE_Divider | style -" style="left:202px;top:963.7px;width:822px;height:3px"></div>
+<div class="e" title="UIRectangle RECT_Divider | style DIVIDER_LIGHT_GRADIENT_FADE_RIGHT" style="left:202px;top:963.7px;width:822px;height:3px;background:linear-gradient(90deg, rgba(249,249,249,0.200) 54.0%, rgba(249,249,249,0.000) 100.0%)"></div>
+<div class="e" title="rage__fwuiGrid GRD_Icons | style -" style="left:234px;top:870.7px;width:80px;height:64px"></div>
+<div class="e" title="UIImage ICO_Blip | style ICON_SCALE_TO_TEXT" style="left:234px;top:870.7px;width:64px;height:64px;background:url(../assets/textures/blips/blips/blip_activity_fishing.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style MENU_TEXT_NEUTRAL_ENABLED" style="left:314px;top:868.4px;width:681px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:rgba(230,230,230,1.000);letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Fishing</div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:202px;top:966.7px;width:822px;height:128px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:202px;top:966.7px;width:822px;height:128px"></div>
+<div class="e" title="UIRectangle PRE_Background | style MENU_BACKGROUND_NEUTRAL_ENABLED" style="left:202px;top:966.7px;width:822px;height:128px;background:rgba(32,32,44,0.000)"></div>
+<div class="e" title="rage__fwuiPanel PRE_Divider | style -" style="left:202px;top:1091.7px;width:822px;height:3px"></div>
+<div class="e" title="UIRectangle RECT_Divider | style DIVIDER_LIGHT_GRADIENT_FADE_RIGHT" style="left:202px;top:1091.7px;width:822px;height:3px;background:linear-gradient(90deg, rgba(249,249,249,0.200) 54.0%, rgba(249,249,249,0.000) 100.0%)"></div>
+<div class="e" title="rage__fwuiGrid GRD_Icons | style -" style="left:234px;top:998.7px;width:80px;height:64px"></div>
+<div class="e" title="UIImage ICO_Blip | style ICON_SCALE_TO_TEXT" style="left:234px;top:998.7px;width:64px;height:64px;background:url(../assets/textures/blips/blips/blip_activity_gym.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style MENU_TEXT_NEUTRAL_ENABLED" style="left:314px;top:996.4px;width:681px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:rgba(230,230,230,1.000);letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Gym</div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:202px;top:1094.7px;width:822px;height:128px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:202px;top:1094.7px;width:822px;height:128px"></div>
+<div class="e" title="UIRectangle PRE_Background | style MENU_BACKGROUND_NEUTRAL_ENABLED" style="left:202px;top:1094.7px;width:822px;height:128px;background:rgba(32,32,44,0.000)"></div>
+<div class="e" title="rage__fwuiPanel PRE_Divider | style -" style="left:202px;top:1219.7px;width:822px;height:3px"></div>
+<div class="e" title="UIRectangle RECT_Divider | style DIVIDER_LIGHT_GRADIENT_FADE_RIGHT" style="left:202px;top:1219.7px;width:822px;height:3px;background:linear-gradient(90deg, rgba(249,249,249,0.200) 54.0%, rgba(249,249,249,0.000) 100.0%)"></div>
+<div class="e" title="rage__fwuiGrid GRD_Icons | style -" style="left:234px;top:1126.7px;width:80px;height:64px"></div>
+<div class="e" title="UIImage ICO_Blip | style ICON_SCALE_TO_TEXT" style="left:234px;top:1126.7px;width:64px;height:64px;background:url(../assets/textures/blips/blips/blip_activity_golf.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style MENU_TEXT_NEUTRAL_ENABLED" style="left:314px;top:1124.4px;width:681px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:rgba(230,230,230,1.000);letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Golf</div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:202px;top:1222.7px;width:822px;height:128px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:202px;top:1222.7px;width:822px;height:128px"></div>
+<div class="e" title="UIRectangle PRE_Background | style MENU_BACKGROUND_NEUTRAL_ENABLED" style="left:202px;top:1222.7px;width:822px;height:128px;background:rgba(32,32,44,0.000)"></div>
+<div class="e" title="rage__fwuiPanel PRE_Divider | style -" style="left:202px;top:1347.7px;width:822px;height:3px"></div>
+<div class="e" title="UIRectangle RECT_Divider | style DIVIDER_LIGHT_GRADIENT_FADE_RIGHT" style="left:202px;top:1347.7px;width:822px;height:3px;background:linear-gradient(90deg, rgba(249,249,249,0.200) 54.0%, rgba(249,249,249,0.000) 100.0%)"></div>
+<div class="e" title="rage__fwuiGrid GRD_Icons | style -" style="left:234px;top:1254.7px;width:80px;height:64px"></div>
+<div class="e" title="UIImage ICO_Blip | style ICON_SCALE_TO_TEXT" style="left:234px;top:1254.7px;width:64px;height:64px;background:url(../assets/textures/blips/blips/blip_activity_base_jump.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style MENU_TEXT_NEUTRAL_ENABLED" style="left:314px;top:1252.4px;width:681px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:rgba(230,230,230,1.000);letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Base Jump</div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:202px;top:1350.7px;width:822px;height:128px"></div>
+<div class="e" title="rage__fwuiGrid  | style -" style="left:202px;top:1350.7px;width:822px;height:128px"></div>
+<div class="e" title="UIRectangle PRE_Background | style MENU_BACKGROUND_NEUTRAL_ENABLED" style="left:202px;top:1350.7px;width:822px;height:128px;background:rgba(32,32,44,0.000)"></div>
+<div class="e" title="rage__fwuiPanel PRE_Divider | style -" style="left:202px;top:1475.7px;width:822px;height:3px"></div>
+<div class="e" title="UIRectangle RECT_Divider | style DIVIDER_LIGHT_GRADIENT_FADE_RIGHT" style="left:202px;top:1475.7px;width:822px;height:3px;background:linear-gradient(90deg, rgba(249,249,249,0.200) 54.0%, rgba(249,249,249,0.000) 100.0%)"></div>
+<div class="e" title="rage__fwuiGrid GRD_Icons | style -" style="left:234px;top:1382.7px;width:80px;height:64px"></div>
+<div class="e" title="UIImage ICO_Blip | style ICON_SCALE_TO_TEXT" style="left:234px;top:1382.7px;width:64px;height:64px;background:url(../assets/textures/blips/blips/blip_activity_hunting.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style MENU_TEXT_NEUTRAL_ENABLED" style="left:314px;top:1380.4px;width:681px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:rgba(230,230,230,1.000);letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Hunting</div>
+<div class="e" title="rage__fwuiPanel PAN_ScrollBar_Container | style -" style="left:1040px;top:198.7px;width:16px;height:1280px"></div>
+<div class="e" title="rage__fwuiScrollBarControl SBAR_ScrollBar | style -" style="left:1040px;top:198.7px;width:16px;height:1280px"></div>
+<div class="e" title="UIRectangle RECT_Nub | style CONTROL_SCROLLBAR_NUB" style="left:1040px;top:198.7px;width:16px;height:1280px;background:rgba(249,249,249,0.200);border-radius:8px"></div>
+<div class="e" title="rage__fwuiViewbox VB_Center | style -" style="left:715.5px;top:0px;width:2409px;height:2160px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Center | style -" style="left:840px;top:1080px;width:2160px;height:0px"></div>
+<div class="e" title="rage__fwuiGrid GRD_CenterSplit | style -" style="left:840px;top:1080px;width:2160px;height:0px"></div>
+<div class="e" title="rage__fwuiViewbox VB_BottomCenter | style -" style="left:1164px;top:1426px;width:1512px;height:734px"></div>
+<div class="e" title="rage__fwuiPanel PAN_BottomCenter | style -" style="left:1164px;top:1426px;width:1512px;height:648px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Objective_Main_Container | style HUD_LOCALISATION_PADDING" style="left:1920px;top:1949.4px;width:0px;height:124.6px"></div>
+<div class="e" title="rage__fwuiStackPanel STACK_ObjectiveMap | style -" style="left:1920px;top:1949.4px;width:0px;height:124.6px"></div>
+<div class="e" title="rage__fwuiPanel STACK_ObjectiveMap_Kid0 | style -" style="left:1920px;top:1949.4px;width:0px;height:48px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Objective | style -" style="left:1920px;top:2005.4px;width:0px;height:68.6px"></div>
+<div class="e" title="UIText TXT_Objective | style HUD_OBJECTIVE_TEXT" style="left:1920px;top:2005.4px;width:0px;height:68.6px"></div>
+<div class="e" title="rage__fwuiPanel PAN_TransportObjective | style -" style="left:1920px;top:2005.4px;width:0px;height:68.6px"></div>
+<div class="e" title="UIText TXT_Objective | style HUD_OBJECTIVE_TEXT" style="left:1920px;top:2005.4px;width:0px;height:68.6px"></div>
+<div class="e" title="rage__fwuiViewbox PRE_Map_Cursor | style -" style="left:0px;top:0px;width:3840px;height:2160px"></div>
+<div class="e" title="rage__fwuiCanvas CV_Map_Cursor | style -" style="left:0px;top:0px;width:3840px;height:2160px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Map_Cursor | style -" style="left:0px;top:0px;width:3840px;height:2160px"></div>
+<div class="e" title="UIImage IMG_MapCrosshair | style MAP_CROSSHAIR_TEXTURE" style="left:1728px;top:888px;width:256px;height:256px"></div>
+<div class="e" title="uiSafezone SFZ_Tabs | style -" style="left:0px;top:0px;width:3840px;height:2160px"></div>
+<div class="e" title="rage__fwuiViewbox VB_TopCenter | style -" style="left:0px;top:0px;width:3840px;height:480px"></div>
+<div class="e" title="rage__fwuiGrid GRD_HeaderTabs_Container | style -" style="left:0px;top:56px;width:3840px;height:368px"></div>
+<div class="e" title="UIRectangle RECT_Header_Background | style HEADER_TAB_GROUP_BACKGROUND_GRADIENT" style="left:-4px;top:56px;width:3848px;height:0px;background:linear-gradient(180deg, rgba(32,32,44,1.000) 0.0%, rgba(32,32,44,0.800) 100.0%);box-shadow:inset 0 0 0 3px rgba(32,32,44,1.000)"></div>
+<div class="e" title="rage__fwuiTabHeaderControl PRE_Header_Tabs | style -" style="left:359.1px;top:56px;width:3121.8px;height:84.4px"></div>
+<div class="e" title="rage__fwuiGrid GRD_TabGroup | style -" style="left:359.1px;top:56px;width:3121.8px;height:84.4px"></div>
+<div class="e" title="rage__fwuiStackPanel STACK_TabGroups | style -" style="left:1451px;top:56px;width:937.9px;height:84.4px"></div>
+<div class="e" title="rage__fwuiTabItemControl PRE_Tab_Characters | style -" style="left:1451px;top:56px;width:305.8px;height:84.4px"></div>
+<div class="e" title="rage__fwuiGrid GRD_HeaderTab | style -" style="left:1451px;top:56px;width:305.8px;height:84.4px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Tab | style -" style="left:1451px;top:56px;width:305.8px;height:84.4px"></div>
+<div class="e" title="UIText TXT_Tab | style HEADER_TAB_INACTIVE" style="left:1451px;top:56px;width:308px;height:84.4px;font-family:'gta_art_deco_condensed_bold',Arial,sans-serif;font-size:64px;color:rgba(230,230,230,1.000);letter-spacing:0.5px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:84.4px;text-align:left">Jason &amp; Lucia</div>
+<div class="e" title="rage__fwuiTabItemControl PRE_Tab_Map | style -" style="left:1836.8px;top:56px;width:86.8px;height:84.4px"></div>
+<div class="e" title="rage__fwuiGrid GRD_HeaderTab | style -" style="left:1836.8px;top:56px;width:86.8px;height:84.4px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Tab | style -" style="left:1836.8px;top:56px;width:86.8px;height:84.4px"></div>
+<div class="e" title="UIText TXT_Tab | style HEADER_TAB_ACTIVE" style="left:1836.8px;top:56px;width:89px;height:84.4px;font-family:'gta_art_deco_condensed_bold',Arial,sans-serif;font-size:64px;color:rgba(253,138,180,1.000);letter-spacing:0.5px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:84.4px;text-align:left">Map</div>
+<div class="e" title="UIRectangle RECT_Underline | style DIVIDER_THEME_GRADIENT_CENTRAL" style="left:1836.8px;top:137.4px;width:86.8px;height:3px;background:linear-gradient(90deg, rgba(253,138,180,0.000) 0.0%, rgba(253,138,180,1.000) 46.0%, rgba(253,138,180,1.000) 54.0%, rgba(253,138,180,0.000) 100.0%)"></div>
+<div class="e" title="rage__fwuiTabItemControl PRE_Tab_Brief | style -" style="left:2003.6px;top:56px;width:109.4px;height:84.4px"></div>
+<div class="e" title="rage__fwuiGrid GRD_HeaderTab | style -" style="left:2003.6px;top:56px;width:109.4px;height:84.4px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Tab | style -" style="left:2003.6px;top:56px;width:109.4px;height:84.4px"></div>
+<div class="e" title="UIText TXT_Tab | style HEADER_TAB_INACTIVE" style="left:2003.6px;top:56px;width:112px;height:84.4px;font-family:'gta_art_deco_condensed_bold',Arial,sans-serif;font-size:64px;color:rgba(230,230,230,1.000);letter-spacing:0.5px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:84.4px;text-align:left">Brief</div>
+<div class="e" title="rage__fwuiTabItemControl PRE_Tab_Progress | style -" style="left:2193px;top:56px;width:196px;height:84.4px"></div>
+<div class="e" title="rage__fwuiGrid GRD_HeaderTab | style -" style="left:2193px;top:56px;width:196px;height:84.4px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Tab | style -" style="left:2193px;top:56px;width:196px;height:84.4px"></div>
+<div class="e" title="UIText TXT_Tab | style HEADER_TAB_INACTIVE" style="left:2193px;top:56px;width:199px;height:84.4px;font-family:'gta_art_deco_condensed_bold',Arial,sans-serif;font-size:64px;color:rgba(230,230,230,1.000);letter-spacing:0.5px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:84.4px;text-align:left">Progress</div>
+<div class="e" title="UIIcon ICON_Left | style - | ~INPUT_FRONTEND_LB~ -&gt; Main_Button_34 (default Xbox binding [I])" style="left:1297px;top:66.2px;width:64px;height:64px;background:url(../assets/icons/input_icons_xbsx/Main_Button_34.svg) center/contain no-repeat"></div>
+<div class="e" title="rage__fwuiPanel PAN_ClickableLeft | style -" style="left:1297px;top:56px;width:64px;height:84.4px"></div>
+<div class="e" title="UIIcon ICON_right | style - | ~INPUT_FRONTEND_RB~ -&gt; Main_Button_36 (default Xbox binding [I])" style="left:2479px;top:66.2px;width:64px;height:64px;background:url(../assets/icons/input_icons_xbsx/Main_Button_36.svg) center/contain no-repeat"></div>
+<div class="e" title="rage__fwuiPanel PAN_ClickableRight | style -" style="left:2479px;top:56px;width:64px;height:84.4px"></div>
+<div class="e" title="rage__fwuiViewbox VB_TopLeft | style -" style="left:0px;top:0px;width:928px;height:930px"></div>
+<div class="e" title="rage__fwuiPanel PAN_TopLeft | style -" style="left:64px;top:0px;width:864px;height:874px"></div>
+<div class="e" title="UIMovieView MV_ButtonPrompts | style SAFEFRAME_PROMPTS" style="left:192px;top:108px;width:3456px;height:1944px"></div>
+<div class="e" title="uiSafezone SFZ_ContentArea | style -" style="left:192px;top:108px;width:3456px;height:1944px"></div>
+<div class="e" title="rage__fwuiViewbox VB_Prompts | style -" style="left:128px;top:52px;width:3520px;height:2000px"></div>
+<div class="e" title="rage__fwuiPanel PAN_PromptStripPositioner | style -" style="left:128px;top:74px;width:3456px;height:1944px"></div>
+<div class="e" title="rage__fwuiStackPanel SP_SpacerStack | style -" style="left:2976.4px;top:1914px;width:607.6px;height:104px"></div>
+<div class="e" title="rage__fwuiStackPanel SP_StackContainer | style PROMPT_ORIENTATION_VERTICAL" style="left:2976.4px;top:1914px;width:607.6px;height:104px"></div>
+<div class="e" title="rage__fwuiStackPanel SP_PromptStrip | style PROMPT_ORIENTATION_HORIZONTAL_REVERSE" style="left:2976.4px;top:1914px;width:607.6px;height:104px"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:3183.5px;top:1914px;width:400.5px;height:104px"></div>
+<div class="e" title="rage__fwuiStackPanel  | style PROMPT_STRIP_ENTRY" style="left:3183.5px;top:1914px;width:400.5px;height:104px"></div>
+<div class="e" title="UIText TXT_PromptLabel | style BUTTON_PROMPT_TEXT_NEUTRAL_ENABLED" style="left:3203.5px;top:1914px;width:315px;height:104px;font-family:'machine_pro',Arial,sans-serif;font-size:64px;color:rgba(249,249,249,1.000);letter-spacing:0px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:104px;text-align:left">Set Waypoint</div>
+<div class="e" title="UIIcon ICN_PromptIcon | style PROMPT_ACTION_ICON | ~INPUT_GAME_MENU_ACCEPT~ -&gt; Main_Button_30 (default Xbox binding [I])" style="left:3518px;top:1934px;width:64px;height:64px;background:url(../assets/icons/input_icons_xbsx/Main_Button_30.svg) center/contain no-repeat"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:2976.4px;top:1914px;width:207.1px;height:104px"></div>
+<div class="e" title="rage__fwuiStackPanel  | style PROMPT_STRIP_ENTRY" style="left:2976.4px;top:1914px;width:207.1px;height:104px"></div>
+<div class="e" title="UIText TXT_PromptLabel | style BUTTON_PROMPT_TEXT_NEUTRAL_ENABLED" style="left:2996.4px;top:1914px;width:122px;height:104px;font-family:'machine_pro',Arial,sans-serif;font-size:64px;color:rgba(249,249,249,1.000);letter-spacing:0px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:104px;text-align:left">Back</div>
+<div class="e" title="UIIcon ICN_PromptIcon | style PROMPT_ACTION_ICON | ~INPUT_GAME_MENU_CANCEL~ -&gt; Main_Button_31 (default Xbox binding [I])" style="left:3117.5px;top:1934px;width:64px;height:64px;background:url(../assets/icons/input_icons_xbsx/Main_Button_31.svg) center/contain no-repeat"></div></div></div>
+<div id="notes"><h1>Pause map: header tabs (&quot;Map&quot; active), filter toolbar, legend list with the first row focused</h1>
+<p>Static reference recreation at 3840×2160, scaled to the window. Generated by <code>scripts/recreate.py</code> from the exported layouts; hover any element for its type, name and style. Rockstar fonts and textures are private reference material (see the NOTICE files).</p>
+<table><tr><th>What</th><th>Source</th><th>Tag</th></tr>
+<tr><td>Element tree, names, nesting, grid tracks, stack spacing, fixed sizes, margins</td><td>RBF0 layouts → <code>layouts/</code></td><td class="C">[C]</td></tr>
+<tr><td>Styles: fills, gradient stops/alphas, stroke widths, radii, font slot, size, tracking</td><td><code>data/fwui_styles.json</code></td><td class="C">[C]</td></tr>
+<tr><td>Colours (hex + alpha)</td><td><code>data/main_colortable.json</code> column 0</td><td class="C">[C]</td></tr>
+<tr><td>Font faces ($fontN → face)</td><td><code>data/fontmap.json</code> (language_sheets)</td><td class="C">[C]</td></tr>
+<tr><td>Focus/neutral style switching</td><td><code>data/value_conversions.json</code></td><td class="C">[C]</td></tr>
+<tr><td>English strings with a text key</td><td>american_final text tables</td><td class="C">[C]</td></tr>
+<tr><td>Computed positions of auto-sized elements (text widths, auto tracks)</td><td>layout solver + TTF advances</td><td class="I">[I]</td></tr>
+<tr><td>Gradient direction (CSS angle = style angle + 180°)</td><td>matches *_FADE_RIGHT / *_RIGHT_TOP names</td><td class="I">[I]</td></tr>
+<tr><td>Background blur radius, inset strokes, line height</td><td>not stored as numbers</td><td class="I">[I]</td></tr>
+<tr><td>Prompt strip (persistent_assets/prompts, PROMPT_ORIENTATION_HORIZONTAL_REVERSE, SAFEFRAME_PROMPTS)</td><td>layout</td><td class="C">[C]</td></tr>
+<tr><td>Prompt glyphs: input_icons.gfx Main_Button_N vectors; token → button = default Xbox binding</td><td>assets/icons/input_icons_xbsx</td><td class="I">[I]</td></tr>
+<tr><td>Tabs Jason & Lucia / Map / Brief / Progress, active = HEADER_TAB_ACTIVE + DIVIDER_THEME_GRADIENT_CENTRAL underline</td><td>map_scripted_main</td><td class="C">[C]</td></tr>
+<tr><td>Filter toolbar icons (pausemenu_map dictionary) and highlight via map+filter_toolbar_* conversions</td><td>textures + value conversions</td><td class="C">[C]</td></tr>
+<tr><td>Legend rows: list_item_map_legend_script, focus via map+list_item_background / map+list_item_legend</td><td>layout + conversions</td><td class="C">[C]</td></tr>
+<tr><td>Legend entries, blip choice and order</td><td>runtime data; sample values</td><td class="I">[I]</td></tr>
+<tr><td>The map itself (UIMapViewNavigable PauseMap) — only its DUSTY_NEON gradient backdrop is drawn</td><td>map renderer is native; see docs/map</td><td class="I">[I]</td></tr>
+</table></div>
+<script>
+function fit(){var f=document.getElementById('frame'),s=window.innerWidth/3840;f.style.transform='scale('+s+')';document.getElementById('wrap').style.height=(2160*s)+'px'}
+window.addEventListener('resize',fit);fit();
+</script></body></html>

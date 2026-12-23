@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pause menu (root blade, &quot;Map&quot; focused)</title>
+<style>
+@font-face{font-family:'gta_art_deco_regular';src:url(../assets/fonts/gta_art_deco_regular.ttf)}
+html,body{margin:0;background:#0b0b0f;color:#ddd;font:14px/1.45 system-ui,sans-serif}
+#wrap{width:100vw;overflow:hidden}
+#frame{position:relative;width:3840px;height:2160px;transform-origin:0 0;overflow:hidden;background:url(../assets/textures/loading-screens/loading_screen_00/loading_screen_00_i9.png) center/cover}
+.e{position:absolute;box-sizing:border-box}
+#notes{max-width:1100px;margin:16px auto;padding:0 16px}
+#notes h1{font-size:20px} #notes code{background:#222;padding:0 3px}
+table{border-collapse:collapse} td,th{border:1px solid #333;padding:3px 6px;vertical-align:top}
+.C{color:#7fd07f}.I{color:#e8c46a}
+</style></head><body>
+<div id="wrap"><div id="frame"><div class="e" title="UIScreen SCRN_PauseMenu | style -" style="left:0px;top:0px;width:3840px;height:2160px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Menu_Open | style -" style="left:0px;top:0px;width:3840px;height:2160px"></div>
+<div class="e" title="rage__fwuiGrid PREFAB_Options_Root_Index | style MENU_BLADE" style="left:0px;top:0px;width:3840px;height:2160px"></div>
+<div class="e" title="UIRectangle PRE_Blade_Background | style BACKGROUND_PAUSE_MENU" style="left:0px;top:0px;width:1088px;height:2160px;background:linear-gradient(101deg, rgba(32,32,44,1.000) 20.0%, rgba(32,32,44,0.800) 100.0%)"></div>
+<div class="e" title="rage__fwuiPanel PAN_Navigation_Container | style -" style="left:0px;top:0px;width:1088px;height:2160px"></div>
+<div class="e" title="rage__fwuiViewbox VB_Navigation_Scaler | style -" style="left:0px;top:0px;width:1088px;height:2160px"></div>
+<div class="e" title="rage__fwuiGrid GRD_Navigation_Content | style -" style="left:0px;top:0px;width:1088px;height:2160px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Navigation_Header | style -" style="left:64px;top:56px;width:960px;height:256px"></div>
+<div class="e" title="UIImage IMG_Logo_Large | style -" style="left:64px;top:56px;width:256px;height:256px;background:url(../assets/textures/pause-menu/pausemenu_textures/index_options_main.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiPanel PAN_Navigation_List_Host | style -" style="left:64px;top:432px;width:960px;height:1672px"></div>
+<div class="e" title="rage__fwuiStackPanel STACK_Navigation_Root_Index | style -" style="left:64px;top:432px;width:960px;height:1672px"></div>
+<div class="e" title="rage__fwuiPanel PREFAB_List_Item_Map | style -" style="left:64px;top:432px;width:960px;height:128px"></div>
+<div class="e" title="UIRectangle RECT_Background | style MENU_BACKGROUND_FOCUSED_ENABLED" style="left:64px;top:432px;width:960px;height:128px;background:linear-gradient(95deg, rgba(249,249,249,1.000) 50.0%, rgba(249,249,249,0.300) 100.0%);box-shadow:inset 0 0 0 3px rgba(249,249,249,0.300)"></div>
+<div class="e" title="rage__fwuiGrid GRD_List_Item_Content | style -" style="left:64px;top:448px;width:960px;height:96px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Icon | style -" style="left:96px;top:464px;width:64px;height:64px"></div>
+<div class="e" title="UIImage IMG_Icon_Focused | style -" style="left:96px;top:464px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_textures/index_map_focus.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style MENU_TEXT_FOCUSED_ENABLED" style="left:176px;top:460.7px;width:851px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:rgba(32,32,44,1.000);letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Map</div>
+<div class="e" title="rage__fwuiPanel PREFAB_List_Item_Game | style -" style="left:64px;top:576px;width:960px;height:128px"></div>
+<div class="e" title="UIRectangle RECT_Background | style MENU_BACKGROUND_NEUTRAL_ENABLED" style="left:64px;top:576px;width:960px;height:128px;background:rgba(32,32,44,0.000)"></div>
+<div class="e" title="rage__fwuiGrid GRD_List_Item_Content | style -" style="left:64px;top:592px;width:960px;height:96px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Icon | style -" style="left:96px;top:608px;width:64px;height:64px"></div>
+<div class="e" title="UIImage IMG_Icon | style -" style="left:96px;top:608px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_textures/index_game.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIImage IMG_Icon_Focused | style -" style="left:96px;top:608px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_textures/index_game_focus.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style -" style="left:176px;top:604.7px;width:851px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:#E6E6E6;letter-spacing:0px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Game</div>
+<div class="e" title="rage__fwuiPanel PREFAB_List_Item_Offers | style -" style="left:64px;top:720px;width:960px;height:128px"></div>
+<div class="e" title="UIRectangle RECT_Background | style MENU_BACKGROUND_NEUTRAL_ENABLED" style="left:64px;top:720px;width:960px;height:128px;background:rgba(32,32,44,0.000)"></div>
+<div class="e" title="rage__fwuiGrid GRD_List_Item_Content | style -" style="left:64px;top:736px;width:960px;height:96px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Icon | style -" style="left:96px;top:752px;width:64px;height:64px"></div>
+<div class="e" title="UIImage IMG_Icon | style -" style="left:96px;top:752px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_textures/index_offers.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIImage IMG_Icon_Focused | style -" style="left:96px;top:752px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_textures/index_offers_focus.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style -" style="left:176px;top:748.7px;width:851px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:#E6E6E6;letter-spacing:0px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Store</div>
+<div class="e" title="rage__fwuiPanel PREFAB_List_Item_Help | style -" style="left:64px;top:864px;width:960px;height:128px"></div>
+<div class="e" title="UIRectangle RECT_Background | style MENU_BACKGROUND_NEUTRAL_ENABLED" style="left:64px;top:864px;width:960px;height:128px;background:rgba(32,32,44,0.000)"></div>
+<div class="e" title="rage__fwuiGrid GRD_List_Item_Content | style -" style="left:64px;top:880px;width:960px;height:96px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Icon | style -" style="left:96px;top:896px;width:64px;height:64px"></div>
+<div class="e" title="UIImage IMG_Icon | style -" style="left:96px;top:896px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_textures/index_help.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIImage IMG_Icon_Focused | style -" style="left:96px;top:896px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_textures/index_help_focus.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style -" style="left:176px;top:892.7px;width:851px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:#E6E6E6;letter-spacing:0px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Help</div>
+<div class="e" title="rage__fwuiPanel PREFAB_List_Item_PhotoMode | style -" style="left:64px;top:1008px;width:960px;height:128px"></div>
+<div class="e" title="UIRectangle RECT_Background | style MENU_BACKGROUND_NEUTRAL_ENABLED" style="left:64px;top:1008px;width:960px;height:128px;background:rgba(32,32,44,0.000)"></div>
+<div class="e" title="rage__fwuiGrid GRD_List_Item_Content | style -" style="left:64px;top:1024px;width:960px;height:96px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Icon | style -" style="left:96px;top:1040px;width:64px;height:64px"></div>
+<div class="e" title="UIImage IMG_Icon | style -" style="left:96px;top:1040px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_textures/index_photomode.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIImage IMG_Icon_Focused | style -" style="left:96px;top:1040px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_textures/index_photomode_focus.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style -" style="left:176px;top:1036.7px;width:851px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:#E6E6E6;letter-spacing:0px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Photo Studio</div>
+<div class="e" title="rage__fwuiPanel PREFAB_List_Item_Settings | style -" style="left:64px;top:1152px;width:960px;height:128px"></div>
+<div class="e" title="UIRectangle RECT_Background | style MENU_BACKGROUND_NEUTRAL_ENABLED" style="left:64px;top:1152px;width:960px;height:128px;background:rgba(32,32,44,0.000)"></div>
+<div class="e" title="rage__fwuiGrid GRD_List_Item_Content | style -" style="left:64px;top:1168px;width:960px;height:96px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Icon | style -" style="left:96px;top:1184px;width:64px;height:64px"></div>
+<div class="e" title="UIImage IMG_Icon | style -" style="left:96px;top:1184px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_textures/index_settings.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIImage IMG_Icon_Focused | style -" style="left:96px;top:1184px;width:64px;height:64px;background:url(../assets/textures/pause-menu/pausemenu_textures/index_settings_focus.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Label | style -" style="left:176px;top:1180.7px;width:851px;height:68.6px;font-family:'gta_art_deco_regular',Arial,sans-serif;font-size:52px;color:#E6E6E6;letter-spacing:0px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:68.6px;text-align:left">Settings</div></div></div>
+<div id="notes"><h1>Pause menu: root blade with the first row focused</h1>
+<p>Static reference recreation at 3840×2160, scaled to the window. Generated by <code>scripts/recreate.py</code> from the exported layouts; hover any element for its type, name and style. Rockstar fonts and textures are private reference material (see the NOTICE files).</p>
+<table><tr><th>What</th><th>Source</th><th>Tag</th></tr>
+<tr><td>Element tree, names, nesting, grid tracks, stack spacing, fixed sizes, margins</td><td>RBF0 layouts → <code>layouts/</code></td><td class="C">[C]</td></tr>
+<tr><td>Styles: fills, gradient stops/alphas, stroke widths, radii, font slot, size, tracking</td><td><code>data/fwui_styles.json</code></td><td class="C">[C]</td></tr>
+<tr><td>Colours (hex + alpha)</td><td><code>data/main_colortable.json</code> column 0</td><td class="C">[C]</td></tr>
+<tr><td>Font faces ($fontN → face)</td><td><code>data/fontmap.json</code> (language_sheets)</td><td class="C">[C]</td></tr>
+<tr><td>Focus/neutral style switching</td><td><code>data/value_conversions.json</code></td><td class="C">[C]</td></tr>
+<tr><td>English strings with a text key</td><td>american_final text tables</td><td class="C">[C]</td></tr>
+<tr><td>Computed positions of auto-sized elements (text widths, auto tracks)</td><td>layout solver + TTF advances</td><td class="I">[I]</td></tr>
+<tr><td>Gradient direction (CSS angle = style angle + 180°)</td><td>matches *_FADE_RIGHT / *_RIGHT_TOP names</td><td class="I">[I]</td></tr>
+<tr><td>Background blur radius, inset strokes, line height</td><td>not stored as numbers</td><td class="I">[I]</td></tr>
+<tr><td>Row labels Map / Game / Store / Help / Photo Mode / Settings</td><td>text keys in the layout</td><td class="C">[C]</td></tr>
+<tr><td>Focused row = MENU_BACKGROUND_FOCUSED_ENABLED + MENU_TEXT_FOCUSED_ENABLED + IMG_Icon_Focused</td><td>value conversions + layout</td><td class="C">[C]</td></tr>
+<tr><td>Game world behind the menu</td><td>a loading-screen layer stands in for the blurred game frame</td><td class="I">[I]</td></tr>
+</table></div>
+<script>
+function fit(){var f=document.getElementById('frame'),s=window.innerWidth/3840;f.style.transform='scale('+s+')';document.getElementById('wrap').style.height=(2160*s)+'px'}
+window.addEventListener('resize',fit);fit();
+</script></body></html>

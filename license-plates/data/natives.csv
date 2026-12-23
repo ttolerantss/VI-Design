@@ -1,0 +1,16 @@
+hash,signature,stub_rva,confidence,gta_v_mapping
+0x326D86CE4371B078,GET_VEHICLE_PLATE_TYPE(Vehicle) -> int,0x04A87090,"openRAGE: name from behaviour + list; disassembled here: returns 3 (none), 0, or 2","same name, new hash (V 0x9CCC9525BF2408E0)"
+0x627BE048D91DF1C7,reset plate text to a new random one(Vehicle),0x04A8D8A0,unnamed; DBs call it _RESET_VEHICLE_APPEARANCE / _RESET_VEHICLE_CUSTOM_TEXTURE (low); disassembly of 0x143D45840 shows plate text reset,none
+0xB5F440FBEDEBC47E,_GET_VEHICLE_PRESET_PLATE_TYPE(int) -> int,0x04A870F0,low,none
+0xF8D9720AB9633C40,"_ADD_MOD_ITEM_TO_VEHICLE(Vehicle, Hash item)",0x04A7E390,low in DB; used by working menus,replaces SET_VEHICLE_NUMBER_PLATE_TEXT_INDEX
+0xBAF45734DD937C4E,"_REMOVE_MOD_ITEM_FROM_VEHICLE(Vehicle, Hash item)",0x04A8CF40,adjudicated,none
+0x5F92584040AFFA8B,"_GET_CURRENT_MOD_ITEM_IN_SLOT(Vehicle, Hash slot) -> Hash",0x04A82780,low in DB; seen in script use,replaces GET_VEHICLE_NUMBER_PLATE_TEXT_INDEX
+0x0E0FD900737C79F8,"_GET_MOD_ITEMS_FOR_SLOT(Vehicle, Hash slot, Any, Any*)",0x04A84430,consensus,replaces GET_NUMBER_OF_VEHICLE_NUMBER_PLATES
+0xE51D7285C47A12D1,"_GET_MOD_ITEMS_IN_SLOT_ON_VEHICLE(Vehicle, Hash slot, Any*)",0x04A84490,consensus,none
+0x2A3EF9B7C56C783A,"_IS_MOD_INSTALLED_ON_VEHICLE(Vehicle, Hash) -> BOOL",0x04A89070,low,none
+0x6641A3E95C5A9BCF,"_APPLY_VEHICLE_PRESET_BY_HASH(Vehicle, Hash)",0x04A7E950,consensus,none
+0x7CE1CCB9B293020E,GET_VEHICLE_NUMBER_PLATE_TEXT,,GTA V only: 0 hits in all three VI databases,read veh mod component +0x508
+0x95A88F0B409CDA47,SET_VEHICLE_NUMBER_PLATE_TEXT,,GTA V only: 0 hits,internal call 0x038A34C0 + 0x03D3B2B0
+0xF11BC2DD9A3E7195,GET_VEHICLE_NUMBER_PLATE_TEXT_INDEX,,GTA V only: 0 hits,see above
+0x9088EB5A43FFB0A1,SET_VEHICLE_NUMBER_PLATE_TEXT_INDEX,,GTA V only: 0 hits,see above
+0x4C4D6B2644F458CB,GET_NUMBER_OF_VEHICLE_NUMBER_PLATES,,GTA V only: 0 hits,see above

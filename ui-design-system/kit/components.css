@@ -1,0 +1,215 @@
+/* GTA VI UI kit: components (pass 4).
+   Needs tokens.css first. Every size is calc(N * var(--u)) in fwui 3840x2160 units (--u: .5px = 1080p page).
+   Values come from the layouts, the style catalog and the animation graphs; see the [C]/[I] notes beside each block
+   and kit/README.md. Fonts and textures are Rockstar IP for private reference only (kit/NOTICE.md). */
+
+/* ---------- fonts [C faces, converted from gfxfontlib] */
+@font-face{font-family:'gta_art_deco_regular';src:url(../assets/fonts/gta_art_deco_regular.ttf)}
+@font-face{font-family:'gta_art_deco_bold';src:url(../assets/fonts/gta_art_deco_bold.ttf)}
+@font-face{font-family:'gta_art_deco_condensed_bold';src:url(../assets/fonts/gta_art_deco_condensed_bold.ttf)}
+@font-face{font-family:'gta_art_deco_condensed_heavy';src:url(../assets/fonts/gta_art_deco_condensed_heavy.ttf)}
+@font-face{font-family:'machine_pro';src:url(../assets/fonts/machine_pro.ttf)}
+@font-face{font-family:'pricedown';src:url(../assets/fonts/pricedown.ttf)}
+@font-face{font-family:'robin_pro_regular';src:url(../assets/fonts/robin_pro_regular.ttf)}
+@font-face{font-family:'robin_pro_bold';src:url(../assets/fonts/robin_pro_bold.ttf)}
+
+.gta, .gta *{box-sizing:border-box}
+.gta{font-family:var(--font-regular);color:var(--menu-text-neutral-enabled-fill);font-size:calc(52 * var(--u));
+  letter-spacing:calc(-.2 * var(--u));line-height:1.32;-webkit-font-smoothing:antialiased;user-select:none}
+/* line box = ascent+descent of the converted TTF (52 px -> 68.6 px) [I] */
+
+/* ---------- text styles [C] */
+.gta-text{font:calc(52*var(--u))/1.32 var(--font-regular);letter-spacing:calc(-.2*var(--u));color:var(--menu-text-neutral-enabled-fill)}
+.gta-text--bold{font-family:var(--font-bold);letter-spacing:calc(-.1*var(--u))}
+.gta-header{font:calc(96*var(--u))/1.1 var(--font-condensed);letter-spacing:calc(.7*var(--u));color:var(--menu-header-fill);text-transform:none}
+.gta-subheader{font:calc(72*var(--u))/1.32 var(--font-condensed);letter-spacing:calc(.6*var(--u));color:var(--menu-subheader-fill)}
+.gta-subheader--xs{font:calc(52*var(--u))/1.32 var(--font-condensed);letter-spacing:calc(.9*var(--u));color:var(--menu-subheader-xsmall-fill)}
+.gta-title-xl{font:calc(112*var(--u))/1.32 var(--font-condensed);letter-spacing:calc(-.1*var(--u));color:var(--menu-alert-header-text-fill)}
+.gta-cash{font:calc(96*var(--u))/1.1 var(--font-cash);color:var(--menu-stats-cash-fill);
+  -webkit-text-stroke:calc(8*var(--u)) #111111;paint-order:stroke fill}   /* MENU_STATS_CASH: 8 px #111111 stroke [C] */
+.gta-outline{-webkit-text-stroke:var(--outline-hud) #111111;paint-order:stroke fill} /* HUD text outline 12 px [C]; stroke centred -> 6 px outside [I] */
+
+/* ---------- dividers [C] */
+.gta-divider{height:var(--size-divider);background:var(--divider-light-gradient-fade-right-fill)}
+.gta-divider--solid{background:var(--divider-light-fill)}
+.gta-divider--theme{background:var(--divider-theme-gradient-fill)}
+
+/* ---------- pause blade [C: 1088 px, BACKGROUND_PAUSE_MENU, slide -1088 -> 0 in 0.2 s standard curve] */
+.gta-blade{position:absolute;left:0;top:0;bottom:0;width:var(--size-blade-w);background:var(--background-pause-menu-fill);
+  padding:var(--size-safe-y) 0 0 var(--size-safe-x)}
+.gta-blade__logo{width:var(--size-logo);height:var(--size-logo);background:center/100% 100% no-repeat;opacity:1}
+.gta-blade__list{position:absolute;left:var(--size-safe-x);top:var(--size-blade-list-top);width:var(--size-blade-list-w)}
+.gta-blade.is-entering{animation:gta-blade-in var(--dur-blade-slide) var(--ease-standard) both}
+.gta-blade.is-leaving{animation:gta-blade-in var(--dur-blade-slide) var(--ease-standard) reverse both}
+.gta-blade.is-entering .gta-blade__logo{animation:gta-fade .3s var(--ease-sine-inout) .2s both}   /* pause_menu_enter: logo 0.2 s delay, 0.3 s [C] */
+@keyframes gta-blade-in{from{transform:translateX(var(--blade-offset))}to{transform:none}}
+@keyframes gta-fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- list row: neutral / focused / disabled / focused+disabled [C styles; focus is a style swap, no tween] */
+.gta-row{position:relative;display:flex;align-items:center;height:var(--size-row-h);padding:0 var(--size-row-pad-x);
+  background:var(--menu-background-neutral-enabled-fill);color:var(--menu-text-neutral-enabled-fill)}
+.gta-row--settings{height:var(--size-row-h-settings)}
+.gta-row--divided::after{content:'';position:absolute;left:0;right:0;bottom:calc(-1*var(--size-divider));height:var(--size-divider);
+  background:var(--divider-light-gradient-fade-right-fill)}
+.gta-row__icon{flex:none;width:var(--size-row-icon);height:var(--size-row-icon);margin-right:var(--size-row-icon-gap);background:center/100% 100% no-repeat}
+.gta-row__icon--focus{display:none}
+.gta-row__label{flex:1;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.gta-row__value{flex:none;margin-left:var(--size-row-pad-x);white-space:nowrap}
+.gta-row.is-focused{background:var(--menu-background-focused-enabled-fill);box-shadow:inset 0 0 0 var(--size-stroke) rgba(249,249,249,.3);
+  color:var(--menu-text-focused-enabled-fill)}
+.gta-row.is-focused .gta-row__icon:not(.gta-row__icon--focus){display:none}
+.gta-row.is-focused .gta-row__icon--focus{display:block}
+.gta-row.is-disabled{color:var(--menu-text-neutral-disabled-fill)}
+.gta-row.is-focused.is-disabled{background:var(--menu-background-focused-disabled-fill);color:var(--menu-text-focused-disabled-fill)}
+.gta-row.is-hover:not(.is-focused){box-shadow:inset 0 0 0 var(--size-stroke) rgba(253,138,180,.6)} /* STATE_HOVER #FD8AB4; mouse hover look [I] */
+/* row entrance: x -20 -> 0, 0.1 s (.28,0,0,1) + fade, 33 ms stagger (pause/map); settings tabs use the Y variant 0.2 s [C] */
+.gta-list.is-entering > .gta-row{animation:gta-row-in var(--dur-row-slide) var(--ease-out-expo-ish) both;animation-delay:calc(var(--i,0) * var(--dur-row-cascade-stagger) + var(--list-delay,0s))}
+.gta-list.is-entering-down > .gta-row{animation:gta-row-in-y var(--dur-row-slide-down) var(--ease-out-expo-ish) both;animation-delay:calc(var(--i,0) * var(--dur-row-cascade-stagger))}
+@keyframes gta-row-in{from{transform:translateX(var(--row-slide-px));opacity:0}to{transform:none;opacity:1}}
+@keyframes gta-row-in-y{from{transform:translateY(var(--row-slide-px));opacity:0}to{transform:none;opacity:1}}
+
+/* scroll viewport + scrollbar [C: nub 16 px #F9F9F9@20%, r8; follow-focus with 2 rows padding, 0.75 s quad-out - done in ui-list.js] */
+.gta-scroll{position:relative;overflow:hidden}
+.gta-scroll__content{will-change:transform}
+.gta-scrollbar{position:absolute;right:0;top:0;bottom:0;width:var(--size-scrollbar-w)}
+.gta-scrollbar__nub{position:absolute;left:0;right:0;background:var(--control-scrollbar-nub-fill);border-radius:var(--control-scrollbar-nub-radius)}
+
+/* ---------- slider [C: track 367x24 #F9F9F9@30%, fill INPUT_CONTROL_ON_ENABLED accent] */
+.gta-slider{display:flex;align-items:center;gap:calc(64*var(--u))}
+.gta-slider__track{position:relative;width:var(--size-slider-w);height:var(--size-slider-h);background:rgba(249,249,249,.3)}
+.gta-slider__fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--value,.5) * 100%);background:var(--input-control-on-enabled-fill)}
+.gta-slider__value{min-width:calc(88*var(--u));text-align:left}
+
+/* ---------- toggle [C: 128x64, inner 124x60 r32, knob 42, inset 10; ON accent + 3 px #20202C; OFF #F9F9F9@30% + 3 px #F9F9F9@60%] */
+.gta-toggle{position:relative;width:var(--size-toggle-w);height:var(--size-toggle-h)}
+.gta-toggle::before{content:'';position:absolute;inset:calc(2*var(--u));border-radius:calc(32*var(--u));
+  background:rgba(249,249,249,.3);box-shadow:inset 0 0 0 var(--size-stroke) rgba(249,249,249,.6)}
+.gta-toggle::after{content:'';position:absolute;top:calc(11*var(--u));left:calc(12*var(--u));width:var(--size-toggle-knob);height:var(--size-toggle-knob);
+  border-radius:50%;background:#F9F9F9;box-shadow:inset 0 0 0 var(--size-stroke) #20202C}
+.gta-toggle.is-on::before{background:var(--input-control-on-enabled-fill);box-shadow:inset 0 0 0 var(--size-stroke) #20202C}
+.gta-toggle.is-on::after{left:auto;right:calc(12*var(--u))}
+/* the knob jumps; no toggle tween graph exists in the layouts [C absence] */
+
+/* ---------- stepper [C: value, "x / y" counter with 50% divider, 32x59 stepper.png arrows in 64x64 cells] */
+.gta-stepper{display:flex;align-items:center;gap:calc(32*var(--u))}
+.gta-stepper__count{display:flex;gap:calc(20*var(--u))}
+.gta-stepper__count i{font-style:normal;opacity:.5}
+.gta-stepper__arrow{width:calc(64*var(--u));height:calc(64*var(--u));background:url(../assets/textures/controls/controls_core/stepper.png) center/calc(32*var(--u)) calc(59*var(--u)) no-repeat}
+.gta-stepper__arrow--left{transform:scaleX(-1)} /* same texture mirrored [I] */
+.gta-row.is-focused .gta-stepper__arrow{filter:brightness(.13)} /* dark on the light focus fill [I] */
+
+/* ---------- checkbox [C: CHECKBOX_BACKGROUND_NEUTRAL / _FOCUSED] */
+.gta-checkbox{width:calc(64*var(--u));height:calc(64*var(--u));background:var(--checkbox-background-neutral-fill);box-shadow:inset 0 0 0 var(--size-stroke) rgba(249,249,249,.3)}
+.gta-row.is-focused .gta-checkbox{background:var(--checkbox-background-focused-fill);box-shadow:inset 0 0 0 var(--size-stroke) #20202C}
+.gta-checkbox.is-checked{background-image:url(../assets/textures/controls/controls_core/checkbox_tick.png);background-size:100% 100%}
+
+/* ---------- tab bar: LB [shards] RB [C: 72 px shards, trapezoid, ON #F9F9F9 / text #111111, OFF #F9F9F9@10% + 3 px @20%; 0.1 s cross-fade] */
+.gta-tabs{display:flex;align-items:center;height:var(--size-tab-h)}
+.gta-tabs__glyph{width:var(--size-prompt-icon);height:var(--size-prompt-icon);background:center/contain no-repeat;margin:0 calc(32*var(--u))}
+.gta-tabs__glyph:first-child{margin-left:0}
+.gta-tabs__glyph--lb{background-image:url(../assets/icons/input_icons_xbsx/Main_Button_34.svg)}
+.gta-tabs__glyph--rb{background-image:url(../assets/icons/input_icons_xbsx/Main_Button_36.svg)}
+.gta-tab{position:relative;height:var(--size-tab-h);padding:0 var(--size-tab-pad-x);display:flex;align-items:center;
+  font:calc(52*var(--u))/1 var(--font-condensed);letter-spacing:calc(.9*var(--u));text-transform:uppercase;color:var(--navigation-control-text-off-enabled-fill)}
+.gta-tab::before,.gta-tab::after{content:'';position:absolute;inset:0;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);z-index:-1;
+  transition:opacity var(--dur-tab-shard) var(--ease-standard)}
+.gta-tab::before{background:var(--navigation-control-off-enabled-fill);box-shadow:inset 0 0 0 var(--size-stroke) rgba(249,249,249,.2)}
+.gta-tab::after{background:var(--navigation-control-on-enabled-fill);opacity:0}
+.gta-tab{z-index:0;isolation:isolate}
+.gta-tab.is-active{color:var(--navigation-control-text-on-enabled-fill)}
+.gta-tab.is-active::before{opacity:0}
+.gta-tab.is-active::after{opacity:1}
+.gta-tab--icon{width:calc(96*var(--u));justify-content:center}
+.gta-tab--icon img{width:calc(64*var(--u));height:calc(64*var(--u))}
+/* header tabs on the map ("Jason & Lucia | Map | Brief | Progress") [C HEADER_TAB_*] */
+.gta-header-tabs{display:flex;gap:calc(64*var(--u));padding:calc(16*var(--u)) calc(48*var(--u));background:var(--header-tab-group-background-gradient-fill)}
+.gta-header-tab{position:relative;font:calc(64*var(--u))/1.32 var(--font-condensed);letter-spacing:calc(.5*var(--u));color:var(--header-tab-inactive-fill)}
+.gta-header-tab.is-active{color:var(--header-tab-active-fill)}
+.gta-header-tab.is-active::after{content:'';position:absolute;left:0;right:0;bottom:calc(-8*var(--u));height:var(--size-divider);
+  background:linear-gradient(90deg,rgba(253,138,180,0),#FD8AB4 50%,rgba(253,138,180,0))} /* DIVIDER_THEME_GRADIENT_CENTRAL [C name, stops I] */
+
+/* ---------- info panel [C: MENU_SUBHEADER 72 + theme divider + 52 px paragraph, 1337 px wide] */
+.gta-info{width:var(--size-info-panel-w)}
+.gta-info__title{font:calc(72*var(--u))/1.32 var(--font-condensed);letter-spacing:calc(.6*var(--u));color:var(--menu-subheader-fill);padding-bottom:calc(16*var(--u))}
+.gta-info__divider{height:var(--size-divider);background:var(--divider-theme-gradient-fill);margin-bottom:calc(64*var(--u))}
+.gta-info__img{width:100%;margin-bottom:calc(32*var(--u))}
+.gta-info__body{white-space:normal}
+
+/* ---------- blurred HUD plate (help box, toast) [C: image style samples a pre-blurred full-screen frame; sigma I] */
+.gta-blur{-webkit-backdrop-filter:blur(var(--blur-hud));backdrop-filter:blur(var(--blur-hud))}
+
+/* ---------- help box [C: HUD_HELP_BACKGROUND gradient #111111 -> #20202C@70%, 3 px #20202C, HUD_HELP_TEXT 48 px] */
+.gta-help{position:relative;display:inline-block;max-width:calc(1500*var(--u));padding:var(--size-help-pad-y) var(--size-help-pad-x);
+  background:var(--hud-help-background-fill);box-shadow:inset 0 0 0 var(--size-stroke) #20202C;
+  font:calc(48*var(--u))/1.32 var(--font-regular);letter-spacing:calc(-.2*var(--u));color:var(--hud-help-text-fill)}
+.gta-help .gta-glyph{vertical-align:middle}
+.gta-help.is-entering{animation:gta-fade var(--motion-duration-fast) var(--ease-standard) both} /* HUD_FADE_IN_DURATION = FAST + bezier .40/.59 [C] */
+
+/* ---------- toast [C: 177 px tall plate + 184x177 icon panel; enter x +40 -> 0 0.5 s (0,.82,.2,1), text alpha +0.1 s 0.4 s; exit alpha 0.2 s] */
+.gta-toast{display:flex;height:var(--size-toast-h)}
+.gta-toast__plate{position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 calc(32*var(--u));min-width:calc(616*var(--u));
+  background:var(--hud-toast-background-fill);box-shadow:inset 0 0 0 var(--size-stroke) rgba(32,32,44,.3)}
+.gta-toast__title{font:calc(64*var(--u))/1.32 var(--font-condensed);letter-spacing:calc(.6*var(--u));color:var(--hud-toast-text-title-fill);text-align:right;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gta-toast__body{font:calc(52*var(--u))/1.32 var(--font-regular);letter-spacing:calc(-.2*var(--u));color:var(--hud-toast-text-body-fill);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gta-toast__icon{position:relative;flex:none;width:var(--size-toast-icon-w);height:var(--size-toast-h);
+  background:var(--hud-toast-icon-background-fill);box-shadow:inset 0 0 0 var(--size-stroke) #F9F9F9}
+.gta-toast__icon img{position:absolute;left:calc(3*var(--u));top:0;width:calc(178*var(--u));height:calc(178*var(--u))}
+.gta-toast.is-entering{animation:gta-toast-in var(--dur-toast-enter) var(--ease-out-strong) both}
+.gta-toast.is-entering .gta-toast__plate,.gta-toast.is-entering .gta-toast__icon{animation:gta-fade .5s var(--ease-standard) both}
+.gta-toast.is-entering .gta-toast__title,.gta-toast.is-entering .gta-toast__body{animation:gta-fade .4s var(--ease-standard) .1s both}
+.gta-toast.is-leaving{animation:gta-fade var(--dur-toast-exit) var(--ease-standard) reverse both}
+@keyframes gta-toast-in{from{transform:translateX(var(--toast-slide-px))}to{transform:none}}
+
+/* ---------- prompt strip [C: machine_pro 64 px #F9F9F9 + 12 px #111111 outline, 64 px glyph after label, reversed horizontal stack] */
+.gta-prompts{position:absolute;right:calc(256*var(--u));bottom:calc(142*var(--u));display:flex;flex-direction:row-reverse;gap:calc(40*var(--u))}
+.gta-prompt{display:flex;align-items:center;gap:calc(0*var(--u));font:calc(64*var(--u))/1.6 var(--font-prompt);color:#F9F9F9;
+  -webkit-text-stroke:var(--outline-hud) #111111;paint-order:stroke fill;text-transform:uppercase}
+.gta-prompt .gta-glyph{margin-left:calc(16*var(--u))}
+.gta-glyph{display:inline-block;width:var(--size-prompt-icon);height:var(--size-prompt-icon);background:center/contain no-repeat}
+.gta-glyph--a{background-image:url(../assets/icons/input_icons_xbsx/Main_Button_30.svg)}
+.gta-glyph--b{background-image:url(../assets/icons/input_icons_xbsx/Main_Button_31.svg)}
+.gta-glyph--x{background-image:url(../assets/icons/input_icons_xbsx/Main_Button_32.svg)}
+.gta-glyph--y{background-image:url(../assets/icons/input_icons_xbsx/Main_Button_33.svg)}
+.gta-glyph--lb{background-image:url(../assets/icons/input_icons_xbsx/Main_Button_34.svg)}
+.gta-glyph--rb{background-image:url(../assets/icons/input_icons_xbsx/Main_Button_36.svg)}
+.gta-glyph--dpad{background-image:url(../assets/icons/input_icons_xbsx/Main_Button_8.svg)}
+.gta-glyph.is-pressed{animation:gta-press .167s linear both} /* InputIconV2 PRESSED_EASE, scale 0.8, 5 frames @30 fps [C] */
+@keyframes gta-press{0%{transform:scale(.8)}20%{transform:scale(.88)}40%{transform:scale(.96)}60%{transform:scale(.98)}100%{transform:scale(1)}}
+
+/* ---------- alert dialog [C: #20202C@50% over 1580.8 px, solid #20202C band 579.2 px, DIVIDER_LIGHT on top, 112 px title, theme divider 1290 px, 52 px body] */
+.gta-alert{position:absolute;inset:0}
+.gta-alert__dim{position:absolute;left:0;right:0;top:0;bottom:var(--size-modal-band-h);background:var(--menu-modal-background-fill)}
+.gta-alert__band{position:absolute;left:0;right:0;bottom:0;height:var(--size-modal-band-h);background:var(--menu-background-fill);
+  border-top:var(--size-divider) solid rgba(249,249,249,.2);padding:calc(134*var(--u)) calc(131*var(--u)) 0}
+.gta-alert__title{font:calc(112*var(--u))/1.32 var(--font-condensed);letter-spacing:calc(-.1*var(--u));color:var(--menu-alert-header-text-fill)}
+.gta-alert__divider{width:calc(1290*var(--u));height:var(--size-divider);background:var(--divider-theme-gradient-fill);margin:calc(8*var(--u)) 0 calc(52*var(--u))}
+.gta-alert__body{max-width:calc(2400*var(--u))}
+
+/* ---------- busy spinner [C: 50 px BUSY_SPINNER texture, 0 -> 358 deg in 1.6 s linear loop; BUSY_SPINNER_TEXT 52 px] */
+.gta-spinner{display:inline-flex;align-items:center;gap:calc(16*var(--u));font:calc(52*var(--u))/1.32 var(--font-regular);letter-spacing:calc(-.2*var(--u));color:#F9F9F9}
+.gta-spinner__img{width:var(--size-spinner);height:var(--size-spinner);background:url(../assets/textures/controls/persistent_assets/busy_spinner.png) center/100% 100% no-repeat;
+  animation:gta-spin var(--dur-spinner-turn) linear infinite}
+@keyframes gta-spin{to{transform:rotate(358deg)}}
+
+/* ---------- sticker / cash / tile (store) [C] */
+.gta-sticker{display:inline-block;padding:0 calc(16*var(--u));background:var(--sticker-background-primary-fill);
+  font:calc(52*var(--u))/1.32 var(--font-condensed);letter-spacing:calc(.9*var(--u));color:var(--sticker-text-light-fill)}
+.gta-tile{position:relative;outline-offset:calc(10*var(--u))}
+.gta-tile.is-focused{outline:calc(8*var(--u)) solid #F9F9F9} /* MENU_HOME_TILE_OUTLINE_FOCUSED: 8 px, offset 10 [C] */
+
+/* ---------- phone canvas [C: 864x1536 canvas, stretched into the handset render target; placement I-low, see screens/phone-home.md] */
+.gta-phone{position:relative;width:calc(864*var(--u));height:calc(1536*var(--u));overflow:hidden;border-radius:calc(48*var(--u));
+  background:#000 url(../assets/textures/tiled/phone_home_background_01.png) center/cover;font-family:var(--font-phone)}
+.gta-phone__status{display:flex;justify-content:space-between;padding:calc(24*var(--u)) calc(48*var(--u));font:calc(40*var(--u))/1.2 var(--font-phone-bold);color:#F9F9F9}
+.gta-phone.is-raising{animation:gta-phone-raise .5s var(--ease-standard) both} /* raise/lower blend 0.5 s [C]; path + curve [I] */
+.gta-phone.is-lowering{animation:gta-phone-raise .5s var(--ease-standard) reverse both}
+@keyframes gta-phone-raise{from{transform:translate(calc(420*var(--u)),calc(1650*var(--u))) rotate(22deg)}to{transform:none}}
+
+/* ---------- pause backdrop (world behind menus) [C stack HUD_PauseMenu: blur, -1 EV, contrast 1.25, #20202C vignette; radius I] */
+.gta-pause-backdrop{position:absolute;inset:0;-webkit-backdrop-filter:blur(var(--blur-pause)) brightness(.73) contrast(var(--pause-contrast));
+  backdrop-filter:blur(var(--blur-pause)) brightness(.73) contrast(var(--pause-contrast));
+  background:radial-gradient(ellipse at 50% 50%,rgba(32,32,44,0) 0%,rgba(32,32,44,.55) 125%)}
+.gta-pause-backdrop.is-entering{animation:gta-fade .5s var(--ease-sine-inout) both}
+.gta-list{position:relative}

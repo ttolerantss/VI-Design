@@ -1,0 +1,58 @@
+{
+ "_meta": {
+  "build": "Xbox Series 1.0.2.1",
+  "pass": 4,
+  "units": "px values are fwui 3840x2160 units unless the key ends _1080; css_* values are for a 1920x1080 page",
+  "labels": "C = read from game data (src gives file/offset); I = inferred (src says how); U = unknown",
+  "doc": "effects.md"
+ },
+
+ "blur_hud_texture_hash": {"v": "0xdd31fa76", "unit": "joaat (name unresolved)", "label": "C", "src": "styles_catalog.psin @0x3e1e0: HUD_EFFECT_BACKGROUND_BLUR = image style property 0xf2aa5c5c {TextureDictionary 0 (none), Texture 0xdd31fa76, Dither 0}"},
+ "blur_hud_sampling": {"v": "screen-space UV remap of a full-screen pre-blurred texture", "unit": "", "label": "C", "src": "layouts: every IMG_Blur carries uiUVCoordScreenSpaceRemapBehavior (0x20f512f3, two VEC4V UV rect members 0x655df3cd/0x42c3ae99) and stretches to its parent plate"},
+ "blur_radius_px_2160": {"v": 24, "unit": "px (Gaussian sigma)", "label": "I", "src": "not stored in UI data; renderer-side. Estimate: half-res Gaussian-pyramid blur (fxdb techniques GaussianPyramidAnalysis/Synthesis, EnableHalfRes in HUD_PauseMenu) at 4 levels; matches earlier recreate.py choice. Calibrate against a screenshot"},
+ "blur_radius_px_1080": {"v": 12, "unit": "px (CSS blur())", "label": "I", "src": "blur_radius_px_2160 / 2"},
+ "blur_tint_color": {"v": "#20202C", "unit": "rgb", "label": "C", "src": "COLOR_BACKGROUND_DARK / COLOR_STROKE_DARK; the plate fill drawn over IMG_Blur in the same prefab (layouts, e.g. stat_info_panel); pause vignette TintColor 0xFF2C2020 (ABGR) = #20202C"},
+ "blur_tint_alpha": {"v": 0.7, "unit": "0-1", "label": "C", "src": "plates over the blur use vertical gradients COLOR_BACKGROUND_DARK 70%->100% (README rule 4, layouts); the blur image itself has no tint"},
+ "blur_saturation": {"v": 1.0, "unit": "factor", "label": "I", "src": "no saturation term on the HUD blur style; pause world gets desaturation only via LUT layer (unknown LUT 0x7dcce352)"},
+
+ "pause_stack_name": {"v": "HUD_PauseMenu", "unit": "animpostfx stack 0xF4089660", "label": "C", "src": "data/effects/animpostfx/animpostfx_stacks.psin (decrypted) stack record @0x5afe0, Priority 20"},
+ "pause_blur_layers": {"v": [
+   {"stage": "STAGE_LATE(2)", "BlurType": 0, "GaussianMode": 3, "MaxBlurSize": 1.0, "EnableHalfRes": true, "BlurStartDepth": 5.0, "FullBlurDepth": 10.0, "ChromaticAberration": {"Term": 25.0, "SplitColor": "0xff0000ff"}, "MaskType": 0, "in_ms": 50, "out_ms": 500},
+   {"stage": "1 (between EARLY and LATE)", "BlurType": 0, "GaussianMode": 3, "MaxBlurSize": 1.0, "EnableHalfRes": true, "BlurStartDepth": 5.0, "FullBlurDepth": 10.0, "ChromaticAberration": {"Term": 200.0, "SplitColor": "0xffdc00ff"}, "MaskType": 5, "in_ms": 10000, "out_ms": 500}
+  ], "unit": "", "label": "C", "src": "HUD_PauseMenu EffectCollections+128 (struct 0xf116224b) and Effects[] timelines (EffectType 8)"},
+ "pause_blur_radius_px_2160": {"v": 40, "unit": "px (Gaussian sigma)", "label": "I", "src": "MaxBlurSize 1.0 is normalised; radius lives in code. Estimate for a full-strength half-res pyramid blur; calibrate with a screenshot"},
+ "pause_blur_radius_px_1080": {"v": 20, "unit": "px (CSS blur())", "label": "I", "src": "pause_blur_radius_px_2160 / 2"},
+ "pause_exposure_ev": {"v": -1.0, "unit": "EV", "label": "C", "src": "TC_mods_APFX.xml modifier HUD_PauseMenu: postfx_exposure -1"},
+ "pause_contrast": {"v": 1.25, "unit": "factor, pivot 0.5", "label": "C", "src": "TC_mods_APFX.xml HUD_PauseMenu: postfx_contrast_amount 1.25, postfx_contrast_pivot 0.5, local_exposure_hl_contrast 0.75"},
+ "pause_gamma": {"v": -0.5, "unit": "gamma offset (2 layers)", "label": "C", "src": "HUD_PauseMenu EffectCollections+176 (0x87aabf18) Gamma -0.5 x2, stage 1"},
+ "pause_vignette": {"v": {"color": "#20202C", "opacity": 1.0, "center": [0.5, 0.5], "inner": 0.0, "outer": 1.25, "curve": "EASE_LINEAR_IN", "in_ms": 50}, "unit": "", "label": "C", "src": "HUD_PauseMenu EffectCollections+80 (0x2c8e9914) TintColor 0xFF2C2020"},
+ "pause_grain": {"v": {"amount": 1.0, "size": 50.0, "seed": 90, "evolution": 0.5, "contrast": 0.5, "in_ms": 10000}, "unit": "", "label": "C", "src": "HUD_PauseMenu EffectCollections+96 (0x70c84607)"},
+ "pause_ease": {"v": "EASE_SINE_INOUT", "unit": "in and out", "label": "C", "src": "Timeline EaseInType/EaseOutType = 4 on every layer"},
+ "menu_dim_alpha": {"v": 0.27, "unit": "black overlay alpha (sRGB)", "label": "I", "src": "exposure -1 EV halves linear light: 0.5^(1/2.2)=0.73 in sRGB, so ~#000 at 27% (plus contrast 1.25 and vignette #20202C). No full-screen dim rectangle exists in the pause layouts"},
+ "menu_blade_gradient": {"v": "linear-gradient(-79deg, #20202C 20%, rgba(32,32,44,.8) 100%)", "unit": "css", "label": "C", "src": "BACKGROUND_PAUSE_MENU (screens/pause-menu.md)"},
+
+ "glow_objective": {"v": {"style": "HUD_OBJECTIVE_TEXT_GLOW", "color": "#F9F9F9", "color_name": "COLOR_TEXT_LIGHT_EMPHASIS_XHIGH", "alpha": 0.5, "blurX": 10, "blurY": 10, "strength": 3.0, "passes": 1, "inner": false, "knockout": false, "fade_out_s": 1.5}, "unit": "px@2160", "label": "C", "src": "styles_catalog.psin rage__fwuiFilterGlow @0x7e300..0x7e4b8 (12 variants)"},
+ "glow_mission_name": {"v": {"style": "MISSION_NAME_FEED_TITLE_GLOW", "color": "#FF3D6D", "color_name": "COLOR_MISSION_NAME_GLOW (palettes: #FF3D6D/#E1B70E/#CEA80D/#DC2D58)", "alpha": 1.0, "blurX": 30, "blurY": 30, "strength": 3.0, "passes": 1}, "unit": "px@2160", "label": "C", "src": "styles_catalog.psin @0x7e4e0..0x7e558"},
+ "glow_credits_narrow": {"v": {"style": "CREDITS_THEME_*_NARROW_GLOW", "color": "#FF5693", "color_name": "COLOR_TEXT_CREDITS_GLOW", "alpha": 1.0, "blurX": 6, "blurY": 6, "strength": 2.0, "passes": 1}, "unit": "px@2160", "label": "C", "src": "styles_catalog.psin @0x7e580, @0x7e5d0"},
+ "glow_credits_wide": {"v": {"style": "CREDITS_THEME_*_WIDE_GLOW", "color": "#FF5693", "alpha": 0.5, "blurX": 80, "blurY": 80, "strength": 3.0, "passes": 1}, "unit": "px@2160", "label": "C", "src": "styles_catalog.psin @0x7e5a8, @0x7e5f8"},
+ "glow_scaleform_default": {"v": {"class": "rockstar.display.Glow", "filter": "flash.filters.GlowFilter()", "defaults": {"color": "#FF0000", "alpha": 1, "blurX": 6, "blurY": 6, "strength": 2, "quality": "LOW(1)"}}, "unit": "Flash px", "label": "I", "src": "hud Main ABC: ctor does new GlowFilter() with no args (Flash defaults), updateGlowFilter sets quality BitmapFilterQuality.LOW; setters glowColor/Alpha/Blur(=blurX=blurY)/Strength/Quality"},
+
+ "shadow_card_text": {"v": {"styles": ["PHONE_NOTIFICATION_HEADER_APP", "0xcb65c5d6", "0xad758581"], "color": "#111111", "color_name": "COLOR_EFFECT_DROP_SHADOW", "alpha": 0.75, "blurX": 2, "blurY": 2, "distance": 4, "angle": 45, "strength": 1, "passes": 1}, "unit": "px@2160", "label": "C", "src": "styles_catalog.psin DropShadow 0xff39b134 @0x7ba80.."},
+ "shadow_livestream_text": {"v": {"styles": ["SOCIAL_MEDIA_LIVESTREAM_FEED_USERNAME_TEXT (angle 84)", "SOCIAL_MEDIA_LIVESTREAM_FEED_COMMENT_TEXT (angle 90)"], "color": "#000000", "color_name": "COLOR_PURE_BLACK", "alpha_raw": 70.0, "alpha": 1.0, "blurX": 4, "blurY": 4, "distance": 4, "strength": 1, "passes": 1}, "unit": "px@2160", "label": "C", "src": "styles_catalog.psin @0x7bba0..; alpha authored as 70.0 (percent typed into a 0-1 field), clamps to 1 [I]"},
+ "shadow_arcade_card": {"v": {"styles": ["ARCADE_GAME_CARD_NAME", "ARCADE_GAME_CARD_CATEGORY", "ARCADE_GAME_CARD_DESCRIPTION"], "color": "#111111", "color_name": "COLOR_BLACK", "alpha": 1.0, "blurX": 4, "blurY": 4, "distance": 4, "angle": 45, "strength": 1, "passes": 1}, "unit": "px@2160", "label": "C", "src": "styles_catalog.psin @0x7bf60.."},
+ "shadow_credits_blur": {"v": {"styles": ["CREDITS_THEME_TITLE_DROP_SHADOW", "CREDITS_THEME_NAME_DROP_SHADOW"], "type": "BlurFilter", "blurX": 2, "blurY": 2, "passes": 3}, "unit": "px@2160", "label": "C", "src": "styles_catalog.psin rage__fwuiFilterBlur @0x7e2d0, @0x7e2e8"},
+ "shadow_settings_card": {"v": {"style": "SETTINGS_APP_CARD_DROP_SHADOW", "fill": "#111111", "alpha": 0.2, "radius": 16, "margins": [-1, -1, -1, -2]}, "unit": "px@2160", "label": "C", "src": "fwui_styles.json (a rectangle, not a filter)"},
+
+ "text_outline_hud": {"v": {"thickness": 12, "color": "#111111", "color_name": "COLOR_EFFECT_OUTLINE", "alpha": 1.0, "uses": 126}, "unit": "px@2160", "label": "C", "src": "fwui_styles.json text outline histogram"},
+ "text_outline_hud_small": {"v": {"thickness": 8, "color": "#111111", "alpha": 1.0, "uses": 26}, "unit": "px@2160", "label": "C", "src": "fwui_styles.json"},
+ "text_outline_dark_12": {"v": {"thickness": 12, "color": "#20202C", "color_name": "COLOR_STROKE_DARK", "alpha": 1.0, "uses": 34}, "unit": "px@2160", "label": "C", "src": "fwui_styles.json"},
+ "text_outline_phone_soft": {"v": {"thickness": 10, "color": "#20202C", "alpha": 0.5, "uses": 40}, "unit": "px@2160", "label": "C", "src": "fwui_styles.json (HOME_SCREEN_NOTIFICATION_CENTER_BODY_TEXT etc.)"},
+ "text_outline_scoreboard": {"v": {"thickness": 6, "color": "#20202C", "alpha": 1.0, "uses": 35}, "unit": "px@2160", "label": "C", "src": "fwui_styles.json"},
+ "text_outline_offset_desc": {"v": {"thickness": 10, "offset": 2, "color": "#111111", "alpha": 1.0, "styles": ["TRAY_DESCRIPTION_TEXT"]}, "unit": "px@2160", "label": "C", "src": "fwui_styles.json"},
+ "text_outline_cash": {"v": {"thickness": 9, "color": "#111111"}, "unit": "px@2160 / Flash", "label": "C", "src": "scaleform-behaviour.md HUD_STATS_CASH"},
+
+ "css_blur_hud": {"v": "backdrop-filter: blur(12px)", "unit": "css@1080", "label": "I", "src": "blur_radius_px_1080"},
+ "css_pause_world": {"v": "filter: blur(20px) brightness(.73) contrast(1.25)", "unit": "css@1080", "label": "I", "src": "pause_* keys; vignette via radial-gradient overlay"},
+ "css_text_outline_12": {"v": "paint-order: stroke fill; -webkit-text-stroke: 12px #111", "unit": "css@1080 (12 px stroke = 6 px outside at 1080)", "label": "I", "src": "text_outline_hud"},
+ "css_glow_objective": {"v": "filter: drop-shadow(0 0 2.9px rgba(249,249,249,.5)) drop-shadow(0 0 2.9px rgba(249,249,249,.5)) drop-shadow(0 0 2.9px rgba(249,249,249,.5))", "unit": "css@1080", "label": "I", "src": "sigma=sqrt((10^2-1)/12)=2.87 @2160 -> 1.44 @1080 -> CSS radius 2*sigma; strength 3 -> 3 stacked layers"}
+}

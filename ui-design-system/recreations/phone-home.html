@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Phone home screen</title>
+<style>
+@font-face{font-family:'robin_pro_bold';src:url(../assets/fonts/robin_pro_bold.ttf)}
+@font-face{font-family:'robin_pro_regular';src:url(../assets/fonts/robin_pro_regular.ttf)}
+html,body{margin:0;background:#0b0b0f;color:#ddd;font:14px/1.45 system-ui,sans-serif}
+#wrap{width:100vw;overflow:hidden}
+#frame{position:relative;width:3840px;height:2160px;transform-origin:0 0;overflow:hidden;background:url(../assets/textures/loading-screens/loading_screen_00/loading_screen_00_i9.png) center/cover}
+.e{position:absolute;box-sizing:border-box}
+#notes{max-width:1100px;margin:16px auto;padding:0 16px}
+#notes h1{font-size:20px} #notes code{background:#222;padding:0 3px}
+table{border-collapse:collapse} td,th{border:1px solid #333;padding:3px 6px;vertical-align:top}
+.C{color:#7fd07f}.I{color:#e8c46a}
+</style></head><body>
+<div id="wrap"><div id="frame">
+<style>
+/* phone placement (pass 4). Canvas = 864x1536 at 1:1 inside #glass [C]. Pose, bezel, slide [I]. */
+#rig{position:absolute;left:0;top:0;width:3840px;height:2160px;transform-origin:2236.8px 1215.5px}
+#phone{position:absolute;left:0;top:0;width:864px;height:1536px;transform-origin:0 0;transform:matrix3d(0.875074789,0.103232613,0,4.45331828e-05,-0.137109078,0.733708039,0,-5.07264724e-05,0,0,1,0,1927.26122,559.59756,0,1)}
+#phone .body{position:absolute;left:-56px;top:-101px;width:976px;height:1816px;border-radius:124px;
+  background:linear-gradient(100deg,#d9d9de,#f4f4f6 45%,#b9b9c0);box-shadow:inset 0 0 0 10px #c8c8ce,0 0 0 3px #8a8a92}
+#phone .body:before{content:'';position:absolute;left:428px;top:44px;width:120px;height:18px;border-radius:9px;background:#26262b}
+#phone .body:after{content:'';position:absolute;left:438px;top:1740px;width:100px;height:22px;border-radius:11px;background:#9a9aa2}
+#glass{position:absolute;left:0;top:0;width:864px;height:1536px;overflow:hidden;border-radius:48px;background:#000}
+#glass .content{position:absolute;left:0;top:0;width:864px;height:1536px}
+#rig.raise{animation:phoneRaise .5s cubic-bezier(.25,.1,.25,1) both}
+#rig.lower{animation:phoneLower .5s cubic-bezier(.42,0,.58,1) both}
+#rig.raise .content{animation:glassFade .2s linear .3s both}
+@keyframes phoneRaise{from{transform:translate(420px,1650px) rotate(22deg)}to{transform:none}}
+@keyframes phoneLower{from{transform:none}to{transform:translate(420px,1650px) rotate(22deg)}}
+@keyframes glassFade{from{opacity:0}to{opacity:1}}
+#rig.flat{animation:none;transform:none}
+#rig.flat #phone{transform:translate(2752px,480px)}
+#rig.flat .body{display:none}
+#ctl{position:fixed;right:12px;top:12px;z-index:9;display:flex;gap:6px}
+#ctl button{font:13px system-ui;padding:4px 10px;background:#222;color:#ddd;border:1px solid #555;border-radius:4px;cursor:pointer}
+</style>
+<div id="ctl"><button onclick="phoneAnim('raise')">Raise 0.5 s</button><button onclick="phoneAnim('lower')">Lower 0.5 s</button><button onclick="phoneAnim('flat')">Flat 1:1 canvas</button></div>
+<script>
+function phoneAnim(k){var r=document.getElementById('rig');r.className='';void r.offsetWidth;r.className=k}
+window.addEventListener('load',function(){phoneAnim('raise')});
+</script>
+
+<div id="rig"><div id="phone"><div class="body"></div><div id="glass"><div class="content">
+<div class="e" title="UIScreen SCRN_HomeScreen | style -" style="left:0px;top:0px;width:864px;height:1536px"></div>
+<div class="e" title="rage__fwuiTabHeaderControl COR_TabHeaderControl | style -" style="left:0px;top:0px;width:0px;height:1536px"></div>
+<div class="e" title="rage__fwuiScrollViewer SV_TabGroupWrapper | style -" style="left:0px;top:0px;width:0px;height:1536px"></div>
+<div class="e" title="rage__fwuiStackPanel STACK_TabGroups | style -" style="left:0px;top:0px;width:0px;height:1536px"></div>
+<div class="e" title="rage__fwuiTabControl COR_TabControl | style -" style="left:0px;top:0px;width:864px;height:1536px"></div>
+<div class="e" title="rage__fwuiGrid GRD_HomeScreenContent | style -" style="left:0px;top:0px;width:864px;height:1536px"></div>
+<div class="e" title="UIRectangle RECT_HomeScreenBG | style -" style="left:0px;top:0px;width:864px;height:1536px;background:rgba(196,196,196,1.000)"></div>
+<div class="e" title="UIImage IMG_Wallpaper | style -" style="left:0px;top:0px;width:864px;height:1536px;background:url(../assets/textures/tiled/phone_home_background_01.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiGrid PRE_Status_Indicator | style -" style="left:0px;top:0px;width:864px;height:147.2px"></div>
+<div class="e" title="rage__fwuiStackPanel PREFAB_Clock | style -" style="left:32px;top:32px;width:120.4px;height:83.2px"></div>
+<div class="e" title="UIText TXT_Time | style PHONE_CLOCK_SMALL" style="left:32px;top:32px;width:123px;height:83.2px;font-family:'robin_pro_regular',Arial,sans-serif;font-size:64px;color:rgba(249,249,249,1.000);letter-spacing:-0.1px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:83.2px;text-align:left">9:41</div>
+<div class="e" title="UIImage IMG_Headphones_Icon | style -" style="left:585.5px;top:41.6px;width:64px;height:64px;background:url(../assets/textures/tiled/NOTIFICATION_HEADPHONES.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIImage IMG_Weather_Icon | style -" style="left:657.5px;top:45.6px;width:70px;height:56px"></div>
+<div class="e" title="rage__fwuiStackPanel PAN_Temperature | style -" style="left:735.5px;top:32px;width:96.5px;height:83.2px"></div>
+<div class="e" title="UIText TXT_Temperature_Text | style STATUS_INDICATOR_TEMPERATURE" style="left:735.5px;top:32px;width:82px;height:83.2px;font-family:'robin_pro_regular',Arial,sans-serif;font-size:64px;color:rgba(249,249,249,1.000);letter-spacing:-0.1px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:83.2px;text-align:left">84</div>
+<div class="e" title="UIText TXT_Temperature_Format | style STATUS_INDICATOR_TEMPERATURE" style="left:807.1px;top:32px;width:27px;height:83.2px;font-family:'robin_pro_regular',Arial,sans-serif;font-size:64px;color:rgba(249,249,249,1.000);letter-spacing:-0.1px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:83.2px;text-align:left">°</div>
+<div class="e" title="rage__fwuiPanel PAN_Widget_Container | style -" style="left:32px;top:179.2px;width:800px;height:236.4px"></div>
+<div class="e" title="rage__fwuiPanel PRE_Hint_Widget | style -" style="left:48px;top:179.2px;width:768px;height:236.4px"></div>
+<div class="e" title="UIRectangle RECT_Focus_Adornment | style WIDGET_FOCUS_ADORNMENT" style="left:48px;top:179.2px;width:768px;height:236.4px;background:rgba(255,255,255,0.000);box-shadow:inset 0 0 0 4px rgba(255,255,255,1.000);border-radius:44px"></div>
+<div class="e" title="rage__fwuiPanel PAN_Container | style -" style="left:56px;top:187.2px;width:752px;height:220.4px"></div>
+<div class="e" title="UIRectangle RECT_Background | style WIDGET_BACKGROUND" style="left:56px;top:187.2px;width:752px;height:220.4px;background:rgba(32,32,44,0.600);box-shadow:inset 0 0 0 3px rgba(32,32,44,0.200);border-radius:40px"></div>
+<div class="e" title="rage__fwuiStackPanel STACK_Content | style -" style="left:88px;top:219.2px;width:688px;height:140.4px"></div>
+<div class="e" title="rage__fwuiGrid GRD_Top_Content | style -" style="left:88px;top:219.2px;width:688px;height:83.2px"></div>
+<div class="e" title="UIImage IMG_PIP_AI_Icon | style -" style="left:88px;top:228.8px;width:64px;height:64px;background:url(../assets/textures/tiled/APP_ICON_AI_ASSISTANT_SMALL.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIText TXT_Title | style WIDGET_HEADER_TEXT" style="left:184px;top:219.2px;width:595px;height:83.2px;font-family:'robin_pro_bold',Arial,sans-serif;font-size:64px;color:rgba(230,230,230,1.000);letter-spacing:-0.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:83.2px;text-align:left">Assistant</div>
+<div class="e" title="UIText TXT_Suggestions | style WIDGET_SUBHEADER_TEXT" style="left:88px;top:310.4px;width:691px;height:57.2px;font-family:'robin_pro_regular',Arial,sans-serif;font-size:44px;color:rgba(249,249,249,1.000);letter-spacing:0px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:57.2px;text-align:left">Suggestions</div>
+<div class="e" title="rage__fwuiWrapPanel WPAN_AppList | style -" style="left:96px;top:499.6px;width:672px;height:735.2px"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:96px;top:499.6px;width:144px;height:144px"></div>
+<div class="e" title="rage__fwuiPanel  | style -" style="left:96px;top:499.6px;width:144px;height:144px"></div>
+<div class="e" title="UICircle CIRC_App_Highlight | style APP_TILE_FOCUSED" style="left:96px;top:499.6px;width:144px;height:144px;background:rgba(255,255,255,0.000);box-shadow:inset 0 0 0 4px rgba(249,249,249,1.000);border-radius:50%"></div>
+<div class="e" title="rage__fwuiPanel PAN_Icon | style -" style="left:96px;top:499.6px;width:144px;height:144px"></div>
+<div class="e" title="UIImage IMG_App_Icon_DropShadow | style -" style="left:96px;top:499.6px;width:144px;height:144px;background:url(../assets/textures/tiled/APP_ICON_BACKGROUND_BLUR.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIImage IMG_App_Icon | style -" style="left:104px;top:507.6px;width:128px;height:128px;background:url(../assets/textures/tiled/APP_ICON_AI_ASSISTANT.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:272px;top:499.6px;width:144px;height:144px"></div>
+<div class="e" title="rage__fwuiPanel  | style -" style="left:272px;top:499.6px;width:144px;height:144px"></div>
+<div class="e" title="UICircle CIRC_App_Highlight | style APP_TILE_FOCUSED" style="left:272px;top:499.6px;width:144px;height:144px;background:rgba(255,255,255,0.000);box-shadow:inset 0 0 0 4px rgba(249,249,249,1.000);border-radius:50%"></div>
+<div class="e" title="rage__fwuiPanel PAN_Icon | style -" style="left:272px;top:499.6px;width:144px;height:144px"></div>
+<div class="e" title="UIImage IMG_App_Icon_DropShadow | style -" style="left:272px;top:499.6px;width:144px;height:144px;background:url(../assets/textures/tiled/APP_ICON_BACKGROUND_BLUR.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIImage IMG_App_Icon | style -" style="left:280px;top:507.6px;width:128px;height:128px;background:url(../assets/textures/tiled/APP_ICON_CALL.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:448px;top:499.6px;width:144px;height:144px"></div>
+<div class="e" title="rage__fwuiPanel  | style -" style="left:448px;top:499.6px;width:144px;height:144px"></div>
+<div class="e" title="UICircle CIRC_App_Highlight | style APP_TILE_FOCUSED" style="left:448px;top:499.6px;width:144px;height:144px;background:rgba(255,255,255,0.000);box-shadow:inset 0 0 0 4px rgba(249,249,249,1.000);border-radius:50%"></div>
+<div class="e" title="rage__fwuiPanel PAN_Icon | style -" style="left:448px;top:499.6px;width:144px;height:144px"></div>
+<div class="e" title="UIImage IMG_App_Icon_DropShadow | style -" style="left:448px;top:499.6px;width:144px;height:144px;background:url(../assets/textures/tiled/APP_ICON_BACKGROUND_BLUR.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIImage IMG_App_Icon | style -" style="left:456px;top:507.6px;width:128px;height:128px;background:url(../assets/textures/tiled/APP_ICON_CRYPTO.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:624px;top:499.6px;width:144px;height:144px"></div>
+<div class="e" title="rage__fwuiPanel  | style -" style="left:624px;top:499.6px;width:144px;height:144px"></div>
+<div class="e" title="UICircle CIRC_App_Highlight | style APP_TILE_FOCUSED" style="left:624px;top:499.6px;width:144px;height:144px;background:rgba(255,255,255,0.000);box-shadow:inset 0 0 0 4px rgba(249,249,249,1.000);border-radius:50%"></div>
+<div class="e" title="rage__fwuiPanel PAN_Icon | style -" style="left:624px;top:499.6px;width:144px;height:144px"></div>
+<div class="e" title="UIImage IMG_App_Icon_DropShadow | style -" style="left:624px;top:499.6px;width:144px;height:144px;background:url(../assets/textures/tiled/APP_ICON_BACKGROUND_BLUR.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIImage IMG_App_Icon | style -" style="left:632px;top:507.6px;width:128px;height:128px;background:url(../assets/textures/tiled/APP_ICON_DELETE.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:96px;top:675.6px;width:144px;height:144px"></div>
+<div class="e" title="rage__fwuiPanel  | style -" style="left:96px;top:675.6px;width:144px;height:144px"></div>
+<div class="e" title="UICircle CIRC_App_Highlight | style APP_TILE_FOCUSED" style="left:96px;top:675.6px;width:144px;height:144px;background:rgba(255,255,255,0.000);box-shadow:inset 0 0 0 4px rgba(249,249,249,1.000);border-radius:50%"></div>
+<div class="e" title="rage__fwuiPanel PAN_Icon | style -" style="left:96px;top:675.6px;width:144px;height:144px"></div>
+<div class="e" title="UIImage IMG_App_Icon_DropShadow | style -" style="left:96px;top:675.6px;width:144px;height:144px;background:url(../assets/textures/tiled/APP_ICON_BACKGROUND_BLUR.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIImage IMG_App_Icon | style -" style="left:104px;top:683.6px;width:128px;height:128px;background:url(../assets/textures/tiled/APP_ICON_GROUP_MESSENGER.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:272px;top:675.6px;width:144px;height:144px"></div>
+<div class="e" title="rage__fwuiPanel  | style -" style="left:272px;top:675.6px;width:144px;height:144px"></div>
+<div class="e" title="UICircle CIRC_App_Highlight | style APP_TILE_FOCUSED" style="left:272px;top:675.6px;width:144px;height:144px;background:rgba(255,255,255,0.000);box-shadow:inset 0 0 0 4px rgba(249,249,249,1.000);border-radius:50%"></div>
+<div class="e" title="rage__fwuiPanel PAN_Icon | style -" style="left:272px;top:675.6px;width:144px;height:144px"></div>
+<div class="e" title="UIImage IMG_App_Icon_DropShadow | style -" style="left:272px;top:675.6px;width:144px;height:144px;background:url(../assets/textures/tiled/APP_ICON_BACKGROUND_BLUR.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIImage IMG_App_Icon | style -" style="left:280px;top:683.6px;width:128px;height:128px;background:url(../assets/textures/tiled/APP_ICON_LOCATION.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:448px;top:675.6px;width:144px;height:144px"></div>
+<div class="e" title="rage__fwuiPanel  | style -" style="left:448px;top:675.6px;width:144px;height:144px"></div>
+<div class="e" title="UICircle CIRC_App_Highlight | style APP_TILE_FOCUSED" style="left:448px;top:675.6px;width:144px;height:144px;background:rgba(255,255,255,0.000);box-shadow:inset 0 0 0 4px rgba(249,249,249,1.000);border-radius:50%"></div>
+<div class="e" title="rage__fwuiPanel PAN_Icon | style -" style="left:448px;top:675.6px;width:144px;height:144px"></div>
+<div class="e" title="UIImage IMG_App_Icon_DropShadow | style -" style="left:448px;top:675.6px;width:144px;height:144px;background:url(../assets/textures/tiled/APP_ICON_BACKGROUND_BLUR.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIImage IMG_App_Icon | style -" style="left:456px;top:683.6px;width:128px;height:128px;background:url(../assets/textures/tiled/APP_ICON_MESSAGE.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:624px;top:675.6px;width:144px;height:144px"></div>
+<div class="e" title="rage__fwuiPanel  | style -" style="left:624px;top:675.6px;width:144px;height:144px"></div>
+<div class="e" title="UICircle CIRC_App_Highlight | style APP_TILE_FOCUSED" style="left:624px;top:675.6px;width:144px;height:144px;background:rgba(255,255,255,0.000);box-shadow:inset 0 0 0 4px rgba(249,249,249,1.000);border-radius:50%"></div>
+<div class="e" title="rage__fwuiPanel PAN_Icon | style -" style="left:624px;top:675.6px;width:144px;height:144px"></div>
+<div class="e" title="UIImage IMG_App_Icon_DropShadow | style -" style="left:624px;top:675.6px;width:144px;height:144px;background:url(../assets/textures/tiled/APP_ICON_BACKGROUND_BLUR.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIImage IMG_App_Icon | style -" style="left:632px;top:683.6px;width:128px;height:128px;background:url(../assets/textures/tiled/APP_ICON_SETTINGS.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiPrefab  | style -" style="left:96px;top:851.6px;width:144px;height:144px"></div>
+<div class="e" title="rage__fwuiPanel  | style -" style="left:96px;top:851.6px;width:144px;height:144px"></div>
+<div class="e" title="UICircle CIRC_App_Highlight | style APP_TILE_FOCUSED" style="left:96px;top:851.6px;width:144px;height:144px;background:rgba(255,255,255,0.000);box-shadow:inset 0 0 0 4px rgba(249,249,249,1.000);border-radius:50%"></div>
+<div class="e" title="rage__fwuiPanel PAN_Icon | style -" style="left:96px;top:851.6px;width:144px;height:144px"></div>
+<div class="e" title="UIImage IMG_App_Icon_DropShadow | style -" style="left:96px;top:851.6px;width:144px;height:144px;background:url(../assets/textures/tiled/APP_ICON_BACKGROUND_BLUR.png) center/100% 100% no-repeat"></div>
+<div class="e" title="UIImage IMG_App_Icon | style -" style="left:104px;top:859.6px;width:128px;height:128px;background:url(../assets/textures/tiled/APP_ICON_SOCIAL.png) center/100% 100% no-repeat"></div>
+<div class="e" title="rage__fwuiGrid GRD_AppName | style -" style="left:279.1px;top:1318.8px;width:305.7px;height:57.2px"></div>
+<div class="e" title="UIRectangle RECT_AppNameBG | style PHONE_APP_NAME_BACKGROUND_RADIUS" style="left:279.1px;top:1318.8px;width:305.7px;height:57.2px;background:rgba(32,32,44,0.600);box-shadow:inset 0 0 0 3px rgba(32,32,44,1.000);border-radius:48px"></div>
+<div class="e" title="UIText TXT_AppName | style PHONE_APP_NAME" style="left:311.1px;top:1318.8px;width:244px;height:57.2px;font-family:'robin_pro_regular',Arial,sans-serif;font-size:44px;color:rgba(230,230,230,1.000);letter-spacing:0px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:57.2px;text-align:left">Ai Assistant</div>
+<div class="e" title="rage__fwuiStackPanel PAN_PageList | style -" style="left:432px;top:1456px;width:0px;height:0px"></div>
+<div class="e" title="rage__fwuiStackPanel STACK_Pip_List | style PHONE_APP_PAGINATION_INDICATOR_PADDING" style="left:432px;top:1456px;width:0px;height:0px"></div>
+</div></div></div></div></div></div>
+<div id="notes"><h1>Phone: home screen (864×1536 canvas) placed on the 3840×2160 screen</h1>
+<p>Static reference recreation at 3840×2160, scaled to the window. Generated by <code>scripts/recreate.py</code> from the exported layouts; hover any element for its type, name and style. Rockstar fonts and textures are private reference material (see the NOTICE files).</p>
+<table><tr><th>What</th><th>Source</th><th>Tag</th></tr>
+<tr><td>Element tree, names, nesting, grid tracks, stack spacing, fixed sizes, margins</td><td>RBF0 layouts → <code>layouts/</code></td><td class="C">[C]</td></tr>
+<tr><td>Styles: fills, gradient stops/alphas, stroke widths, radii, font slot, size, tracking</td><td><code>data/fwui_styles.json</code></td><td class="C">[C]</td></tr>
+<tr><td>Colours (hex + alpha)</td><td><code>data/main_colortable.json</code> column 0</td><td class="C">[C]</td></tr>
+<tr><td>Font faces ($fontN → face)</td><td><code>data/fontmap.json</code> (language_sheets)</td><td class="C">[C]</td></tr>
+<tr><td>Focus/neutral style switching</td><td><code>data/value_conversions.json</code></td><td class="C">[C]</td></tr>
+<tr><td>English strings with a text key</td><td>american_final text tables</td><td class="C">[C]</td></tr>
+<tr><td>Computed positions of auto-sized elements (text widths, auto tracks)</td><td>layout solver + TTF advances</td><td class="I">[I]</td></tr>
+<tr><td>Gradient direction (CSS angle = style angle + 180°)</td><td>matches *_FADE_RIGHT / *_RIGHT_TOP names</td><td class="I">[I]</td></tr>
+<tr><td>Background blur radius, inset strokes, line height</td><td>not stored as numbers</td><td class="I">[I]</td></tr>
+<tr><td>Phone canvas 864×1536 (PAN_PhoneContent) inside Viewbox VB_PhoneScaler, STRETCH_TYPE_FILL</td><td>phone/root/screens/phone_host</td><td class="C">[C]</td></tr>
+<tr><td>Canvas → render target → handset glass (uiRenderTargetModelBehavior, ClearRenderTargetEveryFrame); the glass UV spans the whole target</td><td>phone_host [C]; glass mapping from 3P runtime mods (vice-real-phone, phone-kit)</td><td class="I">[I-high]</td></tr>
+<tr><td>Raise / lower blend 0.5 s / 0.5 s (CPhoneItemInteractionState BlendIn/OutDuration, all 154 states); player raise 0.33 s on the main portrait state</td><td>data/iteminteractions/iteminteractioninfo.psin</td><td class="C">[C]</td></tr>
+<tr><td>Home-screen content fade 0.2 s linear (mask_fade_in / mask_fade_out)</td><td>phone/app_homescreen/animations</td><td class="C">[C]</td></tr>
+<tr><td>Pose on screen (glass centre ≈ (2237, 1216), height ≈ 1248 px, tilt), slide path and easing, bezel</td><td>not stored as numbers: held-phone clips + gameplay camera; estimated from 3P in-game crops</td><td class="I">[I]</td></tr>
+<tr><td>App icons and order</td><td>APP_ICON_* textures from the tiled stores; order arbitrary</td><td class="I">[I]</td></tr>
+<tr><td>Wallpaper</td><td>phone_home_background_01 (tiled texture)</td><td class="C">[C]</td></tr>
+</table>
+<h2>Placement on the 3840×2160 screen (pass 4)</h2>
+<p>The game has no 2D phone viewport. The 864×1536 canvas is stretched (Viewbox FILL) into a render target that the
+handset model's glass samples; the handset is held by item-interaction clips and framed by the gameplay camera. The pose
+here comes from <code>scripts/phone_placement.py</code> (pinhole camera, glass 9:16) and is an estimate [I-low].
+To match a real frame 1:1, measure the four glass corners in a 4K screenshot and run
+<code>python -I scripts/phone_placement.py --quad x0 y0 x1 y1 x2 y2 x3 y3</code>, then paste the matrix3d into <code>#phone</code>.
+Raise and lower use the 0.5 s state blends from the item-interaction data [C]; the path and easing are [I].
+Details: <a href="../screens/phone-home.md">screens/phone-home.md</a>.</p>
+</div>
+<script>
+function fit(){var f=document.getElementById('frame'),s=window.innerWidth/3840;f.style.transform='scale('+s+')';document.getElementById('wrap').style.height=(2160*s)+'px'}
+window.addEventListener('resize',fit);fit();
+</script></body></html>
