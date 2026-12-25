@@ -1,5 +1,12 @@
 # VI-Design
 
+<p align="center">
+  <img src="https://img.shields.io/badge/GTA%20VI-1.0.2.1-7a45c4?style=flat-square&amp;labelColor=1b1829" alt="GTA VI 1.0.2.1">
+  <a href="#start-here"><img src="https://img.shields.io/badge/type-research%20notes-ff8ab5?style=flat-square&amp;labelColor=1b1829" alt="Research notes"></a>
+  <a href="NOTICE.md"><img src="https://img.shields.io/badge/game%20files-none-5fae6e?style=flat-square&amp;labelColor=1b1829" alt="No game files included"></a>
+  <a href="https://github.com/ttolerantss/VI-Design/commits/main"><img src="https://img.shields.io/github/last-commit/ttolerantss/VI-Design?style=flat-square&amp;label=updated&amp;color=2a7fff&amp;labelColor=1b1829" alt="Last updated"></a>
+</p>
+
 Research notes on how Grand Theft Auto VI's interface looks, moves, sounds and behaves, plus the game systems a mod has to work with. The aim is new UI that fits the game instead of sitting on top of it.
 
 Everything describes the **Xbox Series build 1.0.2.1**, run on PC through larpcity/VODKA, with VISE as the second host. Addresses, hashes and values can change with any game update.
